@@ -23,7 +23,7 @@ This document records the two shipped UI themes. The web source of truth is `src
 
 ### Composition rules
 
-On mobile the selected commute is the single featured surface. Keep navigation chrome compact so the transit map becomes visible quickly. The map provides the visual energy, not card borders. Show three upcoming departures and keep any later planned train visible. Track opens a departure countdown. Boarding carries the chosen destination into the arrival countdown. Keep travel time, confirmation and the time-space chart inside Leave by. Do not use a background glow, border, and shadow on the same surface.
+On mobile the selected commute is the single featured surface. Keep navigation chrome compact so the transit map becomes visible quickly. The map provides the visual energy, not card borders. Show the planned train or next preferred departure first, followed by other upcoming trains. Keep the entire timetable accessible. Track opens a departure countdown. Boarding carries the chosen destination into the arrival countdown. Keep travel time, confirmation and the time-space chart inside Leave by. Do not use a background glow, border, and shadow on the same surface.
 
 ## Nord Light
 
@@ -32,3 +32,7 @@ On mobile the selected commute is the single featured surface. Keep navigation c
 ## Verification
 
 Run `npm run check` and Android CI. `tests/themes.mjs` validates token roles, contrast, native parity, map and navigation hierarchy, and Nord Light invariants. Test both themes across Map, Schedule, Board, preferences, the plan-train expansion, active rides, empty states and widgets. A pull-request debug APK cannot update an already release-signed Lab installation; main-branch signing is the upgrade path.
+
+## Commute settings
+
+One station pair defines both directions. Each direction can have its own train choices, travel and platform times, buffer and commuting days. The first saved pair supplies the default timetable. Keep optional settings collapsed and use the shared Check-ins & Alerts screen for notification timing. Clearing a commute requires confirmation and preserves other commutes, tracking and ride history.

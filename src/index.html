@@ -144,6 +144,23 @@
     cursor:pointer;font:inherit;font-size:var(--fs-2);font-weight:600;
     padding:10px 2px;min-height:44px;text-align:left;width:max-content}
   .pref-back span{font-size:24px;vertical-align:-2px;margin-right:6px}
+  .journey{display:grid;padding:12px 16px 16px;gap:14px}
+  .journey .fld,.journey>div{min-width:0}
+  .journey .fld{font-size:14px}
+  .journey .meta{font-size:14px}
+  .journey .fld select,.journey .fld input{width:100%;min-width:0;min-height:46px}
+  .journey details{border-top:1px solid var(--line-separator)}
+  .journey summary{cursor:pointer;min-height:48px;padding:13px 0;font-weight:600;font-size:15px}
+  .journey summary span{float:right;max-width:58%;color:var(--muted);text-align:right;overflow-wrap:anywhere}
+  .journey summary:after{content:"";display:block;clear:both}
+  .journey .choices{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+  .journey .choices button{min-height:44px;min-width:44px;border:1px solid var(--border);
+    border-radius:10px;color:var(--fg);background:transparent;font:inherit;font-size:14px;padding:8px}
+  .journey .choices button[aria-pressed="true"]{background:var(--action-bg);color:var(--action-fg);font-weight:700}
+  .journey fieldset{display:grid;gap:12px;border:0;padding:8px 0;min-width:0;margin:0}
+  .journey legend{font-weight:700;color:var(--meta-ink)}
+  .journey .btn.clear-route{color:var(--red);border:0}
+  .journey :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
   .pref-description{color:var(--muted);font-size:var(--fs-2);margin:9px 16px 12px}
   .pref-choice:focus-visible,.pref-back:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
   .global-alert-body{padding:6px 14px 16px}
@@ -352,6 +369,7 @@
   .fld{display:flex; flex-direction:column; gap:5px; flex:1; font-size:var(--fs-1); color:var(--muted); font-weight:600}
   .fld select{appearance:none; background:var(--bg); border:1px solid var(--border); border-radius:10px;
     color:var(--fg); font:inherit; font-size:var(--fs-2); padding:9px 10px; outline:none; width:100%}
+  .journey .fld select{appearance:auto;padding:8px 4px}
   .fld select:focus{border-color:var(--focus)}
   .fld input:not([type="checkbox"]){background:var(--bg); border:1px solid var(--border); border-radius:10px;
     color:var(--fg); font:inherit; font-size:var(--fs-2); padding:9px 10px; width:100%; min-width:0}
@@ -1466,8 +1484,60 @@
       ids.add(p.id);
       profiles.push(p);
     }
-    return { version: 1, profiles };
+    return { version: 1, profiles, ...(Array.isArray(raw?.pairs) ? { pairs: raw.pairs } : {}) };
   }
+  // The ordered list owns station pairs. Android still receives directional profiles.
+  // Pair only matching directions, keeping extra routines for the same stations distinct.
+  function journeys(record, legacy, core) {
+    const pool = [...record.profiles];
+    const result = [];
+    const take = (from, to, id) => {
+      const i = pool.findIndex(p => p.from === from && p.to === to && (!id || id === p.id));
+      return i < 0 ? null : pool.splice(i, 1)[0];
+    };
+    const add = (a, b, ids) => {
+      if (!choices(core, a, b).length && !choices(core, b, a).length) return;
+      const out = ids && !ids[0] ? null : take(a, b, ids?.[0]);
+      const back = ids && !ids[1] ? null : take(b, a, ids?.[1]);
+      if (!ids || out || back) result.push({ a, b, out, back });
+    };
+    if (Array.isArray(record.pairs)) {
+      for (const pair of record.pairs) {
+        if (Array.isArray(pair?.ids)) add(pair.a, pair.b, pair.ids);
+      }
+    } else if (legacy) add(legacy.a, legacy.b);
+    while (pool.length) {
+      const first = pool[0];
+      const reverse = choices(core, first.from, first.to).every(t => t.departureMinutes >= 720);
+      if (reverse) add(first.to, first.from);
+      else add(first.from, first.to);
+    }
+    return result;
+  }
+
+  function saveJourneys(list, core) {
+    const profiles = [], pairs = [];
+    for (const { a, b, out, back } of list) {
+      const ids = [out, back].map((p, index) => {
+        const from = index ? b : a, to = index ? a : b;
+        if ((!p && (out || back)) || !choices(core, from, to).length) return null;
+        const leg = p || { ...blank(from, to), name: index ? "Return commute" : "Morning commute",
+          checkIn: index ? "14:45" : "06:45" };
+        profiles.push({ ...leg, from, to });
+        return leg.id;
+      });
+      if (!ids.some(Boolean)) return null;
+      pairs.push({ a, b, ids });
+    }
+    const next = normalizeRecord({ profiles, pairs }, core);
+    return profiles.length <= 32 && next.profiles.length === profiles.length ? next : null;
+  }
+
+  function prioritize(rows, train) {
+    const i = rows.findIndex(r => r.num === train);
+    return i > 0 ? [rows[i], ...rows.slice(0, i), ...rows.slice(i + 1)] : rows;
+  }
+
   function migrateLegacy(route, core) {
     if (!route || typeof route !== "object") return { version: 1, profiles: [] };
     return normalizeRecord({ profiles: [
@@ -1552,7 +1622,7 @@
     return { returning, reason,
       from: returning ? route.b : route.a, to: returning ? route.a : route.b };
   }
-  // Choose the next configured Advanced Commute by actual Eastern departure time,
+  // Choose the next configured Commute by actual Eastern departure time,
   // not live-feed activity or the Android check-in state. Future dates are previews
   // only: native planning is deliberately day-scoped.
   function nextScheduled(profiles, day, now, core, leaveBy, horizonDays = 8) {
@@ -1599,7 +1669,7 @@
     return best;
   }
 
-  g.VRECommutes = Object.freeze({ KEY, choices, normalizeProfile, normalizeRecord,
+  g.VRECommutes = Object.freeze({ KEY, choices, journeys, saveJourneys, prioritize, normalizeProfile, normalizeRecord,
     migrateLegacy, load, save, upsert, remove, blank, homeLeg, nextScheduled });
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
@@ -1933,156 +2003,135 @@
   }
 
   /* ---------------- commute card ---------------- */
-  function RouteSetup({ initial, onSave, onCancel }) {
-    const [a, setA] = useState(initial ? initial.a : "07");
-    const [b, setB] = useState(initial ? initial.b : "01");
-    const served = useMemo(() => VRECore.SCHEDULE.trips.some(t => {
-      const iA = t.stops.findIndex(s => s[0] === a), iB = t.stops.findIndex(s => s[0] === b);
-      return iA >= 0 && iB >= 0 && iA !== iB;
-    }), [a, b]);
-    const sel = (val, set, label) => html`
-      <label className="fld">
-        <span>${label}</span>
-        <select value=${val} onChange=${e => set(e.target.value)}>
+  function RouteSetup({ list, index, onSave, onCancel }) {
+    const original = list[index];
+    const [a, setA] = useState(original?.a || "07");
+    const [b, setB] = useState(original?.b || "01");
+    const [legs, setLegs] = useState(() => [
+      original?.out || { ...VRECommutes.blank(a, b), name: "Morning commute" },
+      original?.back || { ...VRECommutes.blank(b, a), name: "Return commute", checkIn: "14:45" }
+    ]);
+    const [makeDefault, setMakeDefault] = useState(false);
+    const [confirm, setConfirm] = useState(false);
+    const [error, setError] = useState("");
+    const choices = [VRECommutes.choices(VRECore, a, b), VRECommutes.choices(VRECore, b, a)];
+    const served = choices.some(c => c.length);
+    const changed = original && (a !== original.a || b !== original.b);
+    const update = (i, key, value) => {
+      setConfirm(false);
+      setLegs(old => old.map((p, j) => i === j ? { ...p, [key]: value } : p));
+    };
+    const station = (label, code, set) => html`
+      <label className="fld"><span>${label}</span>
+        <select value=${code} onChange=${e => { set(e.target.value); setConfirm(false); }}>
           ${ALL_CODES.map(c => html`<option key=${c} value=${c}>${STATIONS[c].name}</option>`)}
         </select>
       </label>`;
-    return html`
-      <div style=${{ padding: "12px 16px 16px" }}>
-        <div className="row" style=${{ gap: 10, alignItems: "flex-end" }}>
-          ${sel(a, setA, "Home station")} ${sel(b, setB, "Destination")}
-        </div>
-        <div className="meta" style=${{ marginTop: 8, fontSize: 11.5, color: "var(--muted-2)" }}>
-          Saved as a round trip: mornings show trains toward your destination,
-          afternoons the ride home. The flip button switches anytime.</div>
-        ${!served && a !== b && html`
-          <div className="meta" style=${{ marginTop: 8, color: "var(--amber)" }}>
-            No direct trains connect these stations.</div>`}
-        <div className="row" style=${{ marginTop: 12, gap: 8 }}>
-          <button className="btn" style=${{ flex: 1 }} disabled=${a === b || !served}
-            onClick=${() => onSave({ a, b })}>Save my commute</button>
-          ${onCancel && html`<button className="btn ghost" onClick=${onCancel}>Cancel</button>`}
-        </div>
-      </div>`;
+    const valid = (p, i) => !choices[i].length || (p.days.length && p.name.trim() &&
+      ["travelMinutes", "platformMinutes", "bufferMinutes"].every(k =>
+        Number.isInteger(p[k]) && p[k] >= 0 && p[k] <= (k === "travelMinutes" ? 180 : 60)));
+    const commit = (remove, openAlerts = false) => {
+      if (!remove && !legs.every(valid)) {
+        setError("Check the names, minutes and commuting days under Optional settings."); return;
+      }
+      const next = list.slice();
+      const entry = { a, b, out: legs[0], back: legs[1] };
+      if (remove) next.splice(index, 1);
+      else {
+        next[index] = entry;
+        if (makeDefault) next.unshift(...next.splice(index, 1));
+      }
+      const record = VRECommutes.saveJourneys(next, VRECore);
+      if (!record || !onSave(record, original, remove || changed, openAlerts))
+        setError("Could not save this commute. Check device storage and the 32-direction limit.");
+    };
+    const picker = (p, i) => {
+      const selected = choices[i].filter(t => p.preferredTrains.includes(t.num));
+      return choices[i].length > 0 && html`
+        <details className="leg-picker">
+          <summary>${i ? "Return" : "Outbound"}<span>${selected.map(t => t.num).join(", ") || "Any train"}</span></summary>
+          <div className="choices">
+            ${choices[i].map(t => {
+              const on = p.preferredTrains.includes(t.num);
+              const hour = Math.floor(t.departureMinutes / 60);
+              return html`<button key=${t.num} type="button" aria-pressed=${on}
+                onClick=${() => update(i, "preferredTrains", on
+                  ? p.preferredTrains.filter(n => n !== t.num) : [...p.preferredTrains, t.num])}>
+                ${on ? "✓ " : ""}${t.num} · ${hour % 12 || 12}:${String(t.departureMinutes % 60).padStart(2,"0")} ${hour < 12 ? "AM" : "PM"}
+              </button>`;
+            })}
+          </div>
+        </details>`;
+    };
+    const options = (p, i) => {
+      const number = (key, label, max) => html`
+        <label className="fld"><span>${label}</span>
+          <input type="number" inputMode="numeric" min="0" max=${max} value=${p[key]}
+            onChange=${e => update(i, key, e.target.value === "" ? "" : Number(e.target.value))} />
+        </label>`;
+      return choices[i].length > 0 && html`
+        <fieldset><legend>${i ? "Return" : "Outbound"}</legend>
+          <label className="fld"><span>Routine name</span>
+            <input maxLength="48" value=${p.name} onChange=${e => update(i, "name", e.target.value)} />
+          </label>
+          <label className="fld"><span>Getting to the station</span>
+            <select value=${p.mode} onChange=${e => update(i, "mode", e.target.value)}>
+              <option value="drive">Drive</option><option value="walk">Walk</option><option value="other">Other</option>
+            </select>
+          </label>
+          <div className="row">${number("travelMinutes","Travel (min)",180)}
+            ${number("platformMinutes","Platform (min)",60)}${number("bufferMinutes","Buffer (min)",60)}</div>
+          <div className="choices" role="group" aria-label="Commuting days">
+            ${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map((day, n) => html`
+              <button type="button" key=${n} aria-pressed=${p.days.includes(n)}
+                onClick=${() => update(i, "days", p.days.includes(n) ? p.days.filter(d => d !== n) : [...p.days,n])}>${day}</button>`)}
+          </div>
+        </fieldset>`;
+    };
+    return html`<div className="journey">
+      <div className="row">${station("Home station", a, setA)}${station("Destination", b, setB)}</div>
+      ${!served && html`<div role="alert">Choose two stations with direct service.</div>`}
+      ${changed && served && html`<div className="meta">Only preferred trains serving these stations will be kept.</div>`}
+      ${served && html`<div>
+        <strong>Preferred trains</strong>
+        <p className="meta">Your next preferred train appears first. All trains stay available.</p>
+        ${legs.map(picker)}
+        <details><summary>Optional settings</summary>
+          ${legs.map(options)}
+          <p className="meta">Check-ins use your preferred trains and travel time. No alerts are enabled here.</p>
+          <button className="btn outline" type="button" onClick=${() => commit(false, true)}>Save & edit check-in timing</button>
+        </details>
+      </div>`}
+      ${index > 0 && html`<label className="row" style=${{ minHeight:44 }}>Use as default timetable
+        <input type="checkbox" checked=${makeDefault} onChange=${e => setMakeDefault(e.target.checked)} /></label>`}
+      ${error && html`<div role="alert">${error}</div>`}
+      <button type="button" className="btn" disabled=${!served} onClick=${() => commit(false)}>Save commute</button>
+      ${!original && list.length > 0 && html`<button className="btn ghost" onClick=${onCancel}>Cancel</button>`}
+      ${original && (confirm ? html`<div role="group" aria-label="Clear commute">
+        <p>Clear ${STATIONS[original.a].name} ↔ ${STATIONS[original.b].name} and its settings for both directions? Ride history stays.</p>
+        <button className="btn outline" onClick=${() => commit(true)}>Confirm clear</button>
+        <button className="btn ghost" onClick=${() => setConfirm(false)}>Cancel</button>
+      </div>` : html`<button className="btn ghost clear-route" onClick=${() => setConfirm(true)}>Clear commute</button>`)}
+    </div>`;
   }
 
-  /* Offline commute routines: editable preferences only, no notification or monitoring side effects. */
-  function CommuteProfiles({ record, legacyRoute, onSave }) {
-    const h = React.createElement;
-    const [draft, setDraft] = useState(null);
-    const [error, setError] = useState("");
-    const [confirmRemove, setConfirmRemove] = useState(false);
-    const names = VRECore.STATIONS;
-    const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    const stationOptions = Object.entries(names).map(([code, station]) =>
-      h("option", { key: code, value: code }, station.name));
-    const change = (key, value) => setDraft(old => ({ ...old, [key]: value }));
-    const modifyRoute = (key, value) => setDraft(old => ({
-      ...old, [key]: value, preferredTrains: []
-    }));
-    const begin = profile => {
-      setDraft(profile ? { ...profile, preferredTrains: [...profile.preferredTrains], days: [...profile.days] }
-        : VRECommutes.blank(legacyRoute && legacyRoute.a, legacyRoute && legacyRoute.b));
-      setConfirmRemove(false);
-      setError("");
-    };
-    const save = () => {
-      if (!draft.name.trim()) { setError("Give this commute a name."); return; }
-      if (!draft.days.length) { setError("Select at least one weekday."); return; }
-      if (!VRECommutes.choices(VRECore, draft.from, draft.to).length) {
-        setError("Choose stations served by a direct train."); return;
-      }
-      const updated = VRECommutes.upsert(record, draft, VRECore);
-      if (!updated || !onSave(updated)) { setError("Could not save commute preferences on this device."); return; }
-      setDraft(null);
-      setError("");
-    };
-    const remove = () => {
-      if (!confirmRemove) { setConfirmRemove(true); return; }
-      if (!onSave(VRECommutes.remove(record, draft.id, VRECore))) {
-        setError("Could not remove this commute."); return;
-      }
-      setDraft(null);
-      setConfirmRemove(false);
-    };
-    const field = (label, child) => h("label", { className: "fld" }, h("span", null, label), child);
-    const numeric = (key, label, max) => field(label, h("input", {
-      type: "number", min: 0, max, step: 1, value: draft[key],
-      onChange: e => change(key, e.target.value === "" ? -1 : Number(e.target.value))
-    }));
-    const selectStation = (key, label) => field(label, h("select", {
-      value: draft[key], onChange: e => modifyRoute(key, e.target.value)
-    }, stationOptions));
-    const timeLabel = minutes => {
-      const hour = Math.floor(minutes / 60), minute = minutes % 60;
-      return String(hour % 12 || 12) + ":" + String(minute).padStart(2, "0") + (hour < 12 ? " AM" : " PM");
-    };
-    if (record.unsupportedVersion) return h("div", { className: "card", style: { marginTop: 12, padding: 16 } },
-      h("strong", null, "Commute preferences need a newer app version."),
-      h("div", { className: "meta" }, "Existing preferences have been left untouched."));
-    if (!draft) return h("div", { className: "card", style: { marginTop: 12 } },
-      h("div", { className: "card-h" }, "Commute routines"),
-      h("div", { style: { padding: "8px 16px 14px" } },
-        h("div", { className: "meta", style: { marginBottom: 10 } },
-          "Save your usual routes, trains, and travel times. Daily alerts are coming in a later update."),
-        record.profiles.map(p => h("div", { key: p.id, className: "row", style: {
-          borderTop: "1px solid var(--border)", padding: "9px 0", alignItems: "center"
-        } },
-          h("div", { style: { minWidth: 0 } },
-            h("strong", null, p.name),
-            h("div", { className: "meta" }, names[p.from].name + " → " + names[p.to].name),
-            h("div", { className: "meta" }, p.preferredTrains.length
-              ? "Trains " + p.preferredTrains.join(", ") : "Select preferred trains")),
-          h("button", { className: "btn ghost", onClick: () => begin(p),
-            "aria-label": "Edit " + p.name }, "Edit")
-        )),
-        h("button", { className: "btn outline", onClick: () => begin(null),
-          style: { marginTop: 8 } }, "Add commute")
-      ));
-    const trains = VRECommutes.choices(VRECore, draft.from, draft.to);
-    const checkDay = (day, enabled) => change("days",
-      enabled ? [...new Set([...draft.days, day])].sort((a, b) => a - b) : draft.days.filter(d => d !== day));
-    const checkTrain = (num, enabled) => change("preferredTrains", enabled
-      ? [...new Set([...draft.preferredTrains, num])] : draft.preferredTrains.filter(t => t !== num));
-    const selectMode = field("How you get there", h("select", { value: draft.mode, onChange: e => change("mode", e.target.value) },
-      h("option", { value: "walk" }, "Walk"), h("option", { value: "drive" }, "Drive"),
-      h("option", { value: "other" }, "Other")));
-    return h("div", { className: "card", style: { marginTop: 12 } },
-      h("div", { className: "card-h" }, "Edit commute routine"),
-      h("div", { style: { padding: 16, display: "grid", gap: 12 } },
-        field("Name", h("input", { type: "text", maxLength: 48,
-          value: draft.name, onChange: e => change("name", e.target.value) })),
-        h("div", { className: "row", style: { gap: 8 } },
-          selectStation("from", "Board at"), selectStation("to", "Get off at")),
-        h("div", { className: "meta" }, "Preferred trains (select one or more)"),
-        h("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, maxHeight: 170, overflowY: "auto" } },
-          trains.length ? trains.map(t => h("label", { key: t.num, className: "chip",
-            style: { display: "flex", alignItems: "center", gap: 6 } },
-            h("input", { type: "checkbox", checked: draft.preferredTrains.includes(t.num),
-              onChange: e => checkTrain(t.num, e.target.checked) }),
-            t.num + " · " + timeLabel(t.departureMinutes))) :
-            h("span", { className: "stale-note" }, "No direct trains for this route.")),
-        selectMode,
-        h("div", { className: "row", style: { gap: 8 } },
-          numeric("travelMinutes", "Travel (min)", 180),
-          numeric("platformMinutes", "To platform (min)", 60),
-          numeric("bufferMinutes", "Safety (min)", 60)),
-        h("div", { className: "meta" }, "Typical commuting days"),
-        h("div", { style: { display: "flex", flexWrap: "wrap", gap: 9 } },
-          days.map((label, day) => h("label", { key: day, className: "chip",
-            style: { display: "flex", alignItems: "center", gap: 5 } },
-            h("input", { type: "checkbox", checked: draft.days.includes(day),
-              onChange: e => checkDay(day, e.target.checked) }), label))),
-        h("div", { className: "meta" },
-          "Notification choices are in Preferences → Check-ins & Alerts. Leave-by estimates show after you choose a train; background departure alerts aren't active yet."),
-        error ? h("div", { className: "stale-note", role: "alert" }, error) : null,
-        h("div", { className: "row", style: { gap: 8 } },
-          h("button", { className: "btn", onClick: save }, "Save commute"),
-          h("button", { className: "btn outline", onClick: () => { setDraft(null); setError(""); } }, "Cancel")),
-        record.profiles.some(p => p.id === draft.id) ? h("button", {
-          className: "btn ghost", style: { color: "var(--red)", alignSelf: "start" }, onClick: remove
-        }, confirmRemove ? "Confirm remove commute" : "Remove commute") : null
-      ));
+  function CommuteProfiles({ list, record, onSave }) {
+    const [index, setIndex] = useState(0);
+    if (record.unsupportedVersion || record.storageError)
+      return html`<p role="alert">Unable to read your saved commutes. Existing settings are unchanged.</p>`;
+    return html`<div className="card">
+      <div className="card-h">${index === list.length && index ? "New commute" : "Commute"}</div>
+      ${list.length > 1 && index < list.length && html`
+        <label className="fld pref-description">Saved commute
+          <select value=${index} onChange=${e => setIndex(Number(e.target.value))}>
+            ${list.map((r,i) => html`<option key=${i} value=${i}>${STATIONS[r.a].name} ↔ ${STATIONS[r.b].name} · ${[r.out?.name, r.back?.name].filter(Boolean).join(" / ") || "Timetable"}</option>`)}
+          </select>
+        </label>`}
+      <${RouteSetup} key=${index} list=${list} index=${index} onSave=${onSave} onCancel=${() => setIndex(0)} />
+      ${index < list.length && html`<button className="pref-choice" onClick=${() => setIndex(list.length)}>
+        <strong>Add another commute</strong><span aria-hidden="true">+</span>
+      </button>`}
+    </div>`;
   }
 
   /* Read-only leave estimate for an explicitly chosen train; never activates monitoring. */
@@ -2092,7 +2141,7 @@
     if (forecast.state === "needs-travel-time") return html`
       <div className="leave-by-card">
         <strong>Train ${train} · travel time needed</strong>
-        <div className="meta">Set the minutes to reach the platform in Preferences → Advanced Commute.</div>
+        <div className="meta">Set the minutes to reach the platform in Preferences → Commute.</div>
       </div>`;
     if (forecast.state === "no-service" || forecast.state === "invalid-train") return html`
       <div className="leave-by-card"><div className="meta">
@@ -2157,7 +2206,7 @@
     const skipped = todayState?.skippedTrips || {};
     const upcoming = profiles.map(p => {
       const train = planned[p.id];
-      if (!train || skipped[p.id]) return null;
+      if (!train || !p.preferredTrains.includes(String(train)) || skipped[p.id]) return null;
       const travel = overrides[p.id] ?? p.travelMinutes;
       const forecast = VRELeaveBy.calculate({
         ...p, travelMinutes: Number.isInteger(travel) && travel > 0 ? travel : 10
@@ -2220,7 +2269,7 @@
                   <span>Train ${t.num}<small className="today-train-leave">${leave.leaveBy != null ?
                     (leave.state === "departed" ? "Departure passed" : "Leave by " + new Intl.DateTimeFormat("en-US", {
                       timeZone: "America/New_York", hour: "numeric", minute: "2-digit"
-                    }).format(new Date(leave.leaveBy))) : "Set travel time in Advanced Commute"}</small></span>
+                    }).format(new Date(leave.leaveBy))) : "Set travel time in Commute"}</small></span>
                   <span>${timeLabel(t.departureMinutes)} <span aria-hidden="true">›</span></span>
                 </button>`;
               })
@@ -2390,7 +2439,7 @@
   }
 
   /* Keep routine configuration out of the timetable: simple route first, then optional preferences. */
-  function PreferencesPanel({ section, onSection, route, commutes, onSaveRoute, onSaveCommutes, alertPrefs, onSaveAlerts, osAllowed, theme, onThemeChange }) {
+  function PreferencesPanel({ section, onSection, list, commutes, onSaveCommutes, alertPrefs, onSaveAlerts, osAllowed, theme, onThemeChange }) {
     const open = name => onSection(name);
     return html`
       <section className="preferences" aria-label="Preferences">
@@ -2400,12 +2449,7 @@
             <div className="pref-list">
               <button className="pref-choice" type="button" onClick=${() => open("commute")}>
                 <span><strong>Commute</strong>
-                  <small>Home and destination stations · standard timetable</small>
-                </span><span className="pref-arrow" aria-hidden="true">›</span>
-              </button>
-              <button className="pref-choice" type="button" onClick=${() => open("advanced")}>
-                <span><strong>Advanced Commute</strong>
-                  <small>Preferred trains, travel time, safety buffer, and commuting days</small>
+                  <small>${list.length ? STATIONS[list[0].a].name + " ↔ " + STATIONS[list[0].b].name : "Stations, preferred trains and travel time"}</small>
                 </span><span className="pref-arrow" aria-hidden="true">›</span>
               </button>
               <button className="pref-choice" type="button" onClick=${() => open("alerts")}>
@@ -2425,30 +2469,15 @@
             <span aria-hidden="true">‹</span> Preferences
           </button>
           ${section === "commute" ? html`
-            <div className="card">
-              <div className="card-h">Commute</div>
-              <p className="pref-description">
-                Choose your usual stations. The timetable automatically shows your morning direction
-                and the return trip in the afternoon. No alerts are enabled here.
-              </p>
-              <${RouteSetup} initial=${route}
-                onSave=${r => { onSaveRoute(r); onSection(null); }}
-                onCancel=${() => onSection(null)} />
-            </div>`
+            <${CommuteProfiles} record=${commutes} list=${list}
+              onSave=${(next, original, reset, openAlerts) => {
+                if (!onSaveCommutes(next, original, reset)) return false;
+                onSection(openAlerts ? "alerts" : null); return true;
+              }} />`
           : section === "alerts" ? html`
             <${GlobalAlertSettings} settings=${alertPrefs} onSave=${onSaveAlerts}
               osAllowed=${osAllowed} />`
-          : section === "appearance" ? html`
-            <${AppearanceSettings} theme=${theme} onThemeChange=${onThemeChange} />`
-          : html`
-            <div className="card">
-              <div className="card-h">Advanced Commute</div>
-              <p className="pref-description">
-                Choose preferred trains and travel times. Check-in and notification settings
-                are under Check-ins & Alerts. Automatic background departure alerts aren't active yet.
-              </p>
-            </div>
-            <${CommuteProfiles} record=${commutes} legacyRoute=${route} onSave=${onSaveCommutes} />`}
+          : html`<${AppearanceSettings} theme=${theme} onThemeChange=${onThemeChange} />`}
         `}
       </section>`;
   }
@@ -2464,28 +2493,26 @@
   }
 
   function CommuteCard({ from, to, now, liveByTrip, onFlip, onPlanTrain, onTrack,
-      planned, replacement, nextAdvanced, travelOverride, initialExpanded = false }) {
+      planned, replacement, nextAdvanced, routine, travelOverride, initialExpanded = false }) {
     const fromStation = planned?.profile.from || replacement?.profile.from || nextAdvanced?.profile.from || from;
     const toStation = planned?.profile.to || replacement?.profile.to || nextAdvanced?.profile.to || to;
-    const candidateProfile = planned?.profile || replacement?.profile || nextAdvanced?.profile || null;
+    const candidateProfile = planned?.profile || replacement?.profile || nextAdvanced?.profile || routine || null;
     const rows = useMemo(() => trackingRows(fromStation, toStation, now, liveByTrip),
       [fromStation, toStation, Math.floor(now / 15000), liveByTrip]);
     const preferred = candidateProfile?.preferredTrains || [];
-    const planRows = (candidateProfile && preferred.length
-      ? rows.filter(r => preferred.includes(r.num)) : rows)
+    const planRows = VRECommutes.prioritize(rows, planned?.train || nextAdvanced?.train)
       .filter(() => !nextAdvanced || nextAdvanced.today || !!planned).slice(0, 4);
     const [allTrains, setAllTrains] = useState(false);
     const departures = nextAdvanced && !nextAdvanced.today && !planned && !replacement ? [] : rows;
     const preferredTrain = planned?.train || nextAdvanced?.train;
-    const visibleRows = allTrains ? departures : departures.filter((r, i) =>
-      i < 3 || r.num === preferredTrain);
+    const ranked = VRECommutes.prioritize(departures, preferredTrain);
+    const visibleRows = allTrains ? ranked : ranked.slice(0, 3);
     const noDepartures = !planned && !nextAdvanced && rows.length === 0;
     const service = isServiceDay(new Date(now));
     const [expanded, setShowDetails] = useState(initialExpanded);
     const showDetails = expanded && planRows.length > 0;
     useEffect(() => { setAllTrains(false); }, [fromStation, toStation]);
-    const [selectedTrain, setSelectedTrain] = useState(
-      nextAdvanced?.today ? nextAdvanced.train : planned?.train || null);
+    const [selectedTrain, setSelectedTrain] = useState(planRows[0]?.num || null);
     const [showMarey, setShowMarey] = useState(() => lsGet("vre-live-marey", false));
     const [minutes, setMinutes] = useState(() => {
       const n = travelOverride ?? candidateProfile?.travelMinutes;
@@ -2499,8 +2526,8 @@
       setMinutesDraft(String(normalized));
     }, [candidateProfile?.id, travelOverride, fromStation, toStation]);
     useEffect(() => {
-      setSelectedTrain(nextAdvanced?.today ? nextAdvanced.train : planned?.train || null);
-    }, [candidateProfile?.id, fromStation, toStation, nextAdvanced?.train]);
+      setSelectedTrain(planRows[0]?.num || null);
+    }, [candidateProfile?.id, fromStation, toStation, preferredTrain, planRows[0]?.num]);
     const selectedRow = planRows.find(row => row.num === selectedTrain);
     const enteredMinutes = Number(minutesDraft);
     const minutesValid = /^\d{1,3}$/.test(minutesDraft) &&
@@ -2558,7 +2585,7 @@
                 <button type="button" key=${r.trip} className="track-row"
                   onClick=${() => onTrack(r, fromStation, toStation)}>
                   <span>
-                    <span className="train-id">Train ${r.num}${preferredTrain === r.num ? planned ? " · Planned" : " · Saved" : ""}</span>
+                    <span className="train-id">Train ${r.num}${planned?.train === r.num ? " · Planned" : preferred.includes(r.num) ? " · Saved" : ""}</span>
                     <strong>${clock(estimate.eta)}${estimate.minutes != null && estimate.minutes < 90
                       ? estimate.minutes ? " · in " + estimate.minutes + "m" : " · Due" : ""}</strong>
                     <span className="train-detail">${live ? "Live" + delay : "Scheduled"} · <span style=${{ whiteSpace: "nowrap" }}>Arrives ${clock(r.arr)}</span></span>
@@ -3747,8 +3774,11 @@ ${lockError}
       const a = params.get("from"), b = params.get("to");
       return a !== b && ALL_CODES.includes(a) && ALL_CODES.includes(b) ? { a, b } : null;
     }, []);
-    const [route, setRoute] = useState(() => widgetRoute || lsGet(ROUTE_KEY, null));
+
     const [commutes, setCommutes] = useState(() => VRECommutes.load(localStorage, VRECore));
+    const list = useMemo(() => VRECommutes.journeys(commutes, lsGet(ROUTE_KEY, null), VRECore), [commutes]);
+    const [widgetActive, setWidgetActive] = useState(!!widgetRoute);
+    const route = widgetActive ? widgetRoute : list[0];
     const [alertPrefs, setAlertPrefs] = useState(() =>
       VREAlerts.load(localStorage, VRECommutes.load(localStorage, VRECore).profiles));
     const saveAlertPrefs = settings => {
@@ -3782,9 +3812,28 @@ ${lockError}
     const nativeCommute = message => {
       try { window.VreCommutePrefs?.postMessage(JSON.stringify(message)); } catch (_) {}
     };
-    const saveCommutes = next => {
+    const saveCommutes = (next, original, reset) => {
       if (!VRECommutes.save(localStorage, next, VRECore)) return false;
       setCommutes(next);
+      setWidgetActive(false);
+      setFlipDir(null);
+      setPlanProfile(null);
+      // The new record is authoritative even if removing an old key fails.
+      try { localStorage.removeItem(ROUTE_KEY); } catch (_) {}
+      if (reset && original) {
+        const ids = [original.out?.id, original.back?.id].filter(Boolean);
+        const values = { ...todayTravel };
+        for (const id of ids) delete values[id];
+        const overrides = { date: todayKey, values };
+        lsSet("vre-leave-day-overrides-v1", overrides);
+        setTravelOverrides(overrides);
+        if (inlinePlan && (inlinePlan.profileId && inlinePlan.profileId !== "inline-basic"
+            ? ids.includes(inlinePlan.profileId) : (inlinePlan.from === original.a && inlinePlan.to === original.b) ||
+            (inlinePlan.from === original.b && inlinePlan.to === original.a))) {
+          lsSet("vre-live-inline-plan-v1", null);
+          setInlinePlan(null);
+        }
+      }
       nativeCommute({ type: "sync", version: 1, profiles: next.profiles,
         alerts: alertPrefs, prompt: false });
       return true;
@@ -3809,7 +3858,7 @@ ${lockError}
       const requested = window.location.pathname === "/__vre_android__/app/index.html"
         ? new URLSearchParams(window.location.search).get("board") : null;
       return ALL_CODES.includes(requested) ? requested
-        : lsGet("vre-live-board", null) || (lsGet(ROUTE_KEY, null) || {}).a || "01";
+        : lsGet("vre-live-board", null) || route?.a || "01";
     });
     const [summary, setSummary] = useState(null);
     const [inlinePlan, setInlinePlan] = useState(() => lsGet("vre-live-inline-plan-v1", null));
@@ -4233,12 +4282,18 @@ ${lockError}
       ? VRECommutes.homeLeg(homeRoute, flipDir, lastCompletedRide, now, VRECore, liveByTrip)
       : null, [homeRoute?.a, homeRoute?.b, flipDir, lastCompletedRide?.t,
         Math.floor(now / 15000), liveByTrip]);
-    const manualRoute = flipDir !== null || !!widgetRoute;
+    const manualRoute = flipDir !== null || widgetActive;
     const nextBasic = homeLeg
       ? nextDepartures(homeLeg.from, homeLeg.to, now, liveByTrip, 1)[0] : null;
-    const featuredAdvanced = !primaryPlan && !manualRoute && nextAdvanced &&
-      (!nextBasic || nextAdvanced.dep <= nextBasic.dep) ? nextAdvanced : null;
-    const activeProfile = primaryPlan?.profile || featuredAdvanced?.profile || null;
+    const directionProfiles = commutes.profiles.filter(p =>
+      p.from === homeLeg?.from && p.to === homeLeg?.to);
+    const preferredToday = nextBasic && directionProfiles.some(p => p.preferredTrains.length)
+      ? VRECommutes.nextScheduled(directionProfiles, commuteDay, now, VRECore, VRELeaveBy, 1) : null;
+    const featuredAdvanced = !primaryPlan && !manualRoute && !replacement
+      ? preferredToday || (nextAdvanced && (!nextBasic || nextAdvanced.dep <= nextBasic.dep) ? nextAdvanced : null)
+      : null;
+    const activeProfile = primaryPlan?.profile || featuredAdvanced?.profile ||
+      directionProfiles[0] || null;
     const planOverride = activeProfile && todayTravel[activeProfile.id] != null
       ? todayTravel[activeProfile.id] : null;
     const confirmInlinePlan = (choice, travelMinutes) => {
@@ -4254,6 +4309,7 @@ ${lockError}
       } else {
         const record = { date: VRECore.serviceDateKey(Date.now()),
           from: choice.from, to: choice.to, train: choice.train, minutes: travelMinutes,
+          profileId: choice.profile?.id || null,
           platformMinutes: choice.profile?.platformMinutes ?? 0,
           bufferMinutes: choice.profile?.bufferMinutes ?? 5 };
         lsSet("vre-live-inline-plan-v1", record);
@@ -4351,7 +4407,7 @@ ${lockError}
                   from=${homeLeg.from} to=${homeLeg.to}
                   now=${now} liveByTrip=${liveByTrip}
                   planned=${primaryPlan} nextAdvanced=${featuredAdvanced} replacement=${replacement}
-                  travelOverride=${planOverride}
+                  routine=${activeProfile} travelOverride=${planOverride}
                   onFlip=${() => setFlipDir(!homeLeg.returning)}
                   onTrack=${trackDeparture} onPlanTrain=${confirmInlinePlan} />`
               : html`<div className="card">
@@ -4368,13 +4424,11 @@ ${lockError}
 
         ${tab === "preferences" ? html`
           <${PreferencesPanel} section=${preferencesSection} onSection=${setPreferencesSection}
-            route=${route} commutes=${commutes} onSaveCommutes=${saveCommutes}
+            list=${list} commutes=${commutes} onSaveCommutes=${saveCommutes}
             alertPrefs=${alertPrefs} onSaveAlerts=${saveAlertPrefs}
             osAllowed=${commuteDay?.notificationsAllowed}
             theme=${theme} onThemeChange=${setTheme}
-            onSaveRoute=${r => {
-              lsSet(ROUTE_KEY, r); setRoute(r); setFlipDir(null);
-            }} />`
+            />`
         : tab === "map" ? html`
           <div className="card system-map-card">
             <div className="card-h">System map · ${trains.length} train${trains.length === 1 ? "" : "s"} reporting</div>
