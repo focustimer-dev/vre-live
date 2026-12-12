@@ -2127,7 +2127,7 @@
     return html`<div className="card">
       <div className="card-h">${index > 0 && index === list.length ? "New commute" : "Commute"}</div>
       ${list.length > 1 && index < list.length && html`
-        <details className="route-switch" key=${index}>
+        <details className="route-switch" key=${"switch-" + index}>
           <summary>
             ${STATIONS[list[index].a].name} ↔ ${STATIONS[list[index].b].name}
             <span>${index === 0 ? "Default timetable" : "Saved commute"} · Switch</span>
