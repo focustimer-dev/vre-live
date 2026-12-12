@@ -144,6 +144,9 @@
     cursor:pointer;font:inherit;font-size:var(--fs-2);font-weight:600;
     padding:10px 2px;min-height:44px;text-align:left;width:max-content}
   .pref-back span{font-size:24px;vertical-align:-2px;margin-right:6px}
+  .route-switch{border-bottom:1px solid var(--line-separator);overflow-wrap:anywhere}
+  .route-switch summary{padding:12px 16px;cursor:pointer;font-weight:650}
+  .route-switch summary span{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-top:5px}
   .journey{display:grid;padding:12px 16px 16px;gap:14px}
   .journey .fld,.journey>div{min-width:0}
   .journey .fld{font-size:14px}
@@ -1508,7 +1511,9 @@
     } else if (legacy) add(legacy.a, legacy.b);
     while (pool.length) {
       const first = pool[0];
-      const reverse = choices(core, first.from, first.to).every(t => t.departureMinutes >= 720);
+      const options = choices(core, first.from, first.to);
+      if (!options.length) { pool.shift(); continue; }
+      const reverse = options.every(t => t.departureMinutes >= 720);
       if (reverse) add(first.to, first.from);
       else add(first.from, first.to);
     }
@@ -2120,13 +2125,21 @@
     if (record.unsupportedVersion || record.storageError)
       return html`<p role="alert">Unable to read your saved commutes. Existing settings are unchanged.</p>`;
     return html`<div className="card">
-      <div className="card-h">${index === list.length && index ? "New commute" : "Commute"}</div>
+      <div className="card-h">${index > 0 && index === list.length ? "New commute" : "Commute"}</div>
       ${list.length > 1 && index < list.length && html`
-        <label className="fld pref-description">Saved commute
-          <select value=${index} onChange=${e => setIndex(Number(e.target.value))}>
-            ${list.map((r,i) => html`<option key=${i} value=${i}>${STATIONS[r.a].name} ↔ ${STATIONS[r.b].name} · ${[r.out?.name, r.back?.name].filter(Boolean).join(" / ") || "Timetable"}</option>`)}
-          </select>
-        </label>`}
+        <details className="route-switch" key=${index}>
+          <summary>
+            ${STATIONS[list[index].a].name} ↔ ${STATIONS[list[index].b].name}
+            <span>${index === 0 ? "Default timetable" : "Saved commute"} · Switch</span>
+          </summary>
+          ${list.map((r, i) => html`
+            <button className="pref-choice" key=${i} type="button" aria-pressed=${index === i}
+              onClick=${() => setIndex(i)}>
+              <span><strong>${i === index ? "✓ " : ""}${STATIONS[r.a].name} ↔ ${STATIONS[r.b].name}</strong>
+                <small>${[r.out?.name, r.back?.name].filter(Boolean).join(" / ") || "Timetable"}</small>
+              </span>
+            </button>`)}
+        </details>`}
       <${RouteSetup} key=${index} list=${list} index=${index} onSave=${onSave} onCancel=${() => setIndex(0)} />
       ${index < list.length && html`<button className="pref-choice" onClick=${() => setIndex(list.length)}>
         <strong>Add another commute</strong><span aria-hidden="true">+</span>
