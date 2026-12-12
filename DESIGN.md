@@ -36,3 +36,9 @@ Run `npm run check` and Android CI. `tests/themes.mjs` validates token roles, co
 ## Commute settings
 
 One station pair defines both directions. Each direction can have its own train choices, travel and platform times, buffer and commuting days. The first saved pair supplies the default timetable. Keep optional settings collapsed and use the shared Check-ins & Alerts screen for notification timing. Clearing a commute requires confirmation and preserves other commutes, tracking and ride history.
+
+## System map and service status
+
+Keep station names outside the branches and train markers in their own lanes. Use filled numbers for fresh reports and dashed outlines for timetable positions. Selecting a station highlights its name and exposes the shortcut to departures. Use labeled, unframed icons for refresh, direction changes and dismissal. Preserve explicit language for boarding and confirming a plan.
+
+Closed days show a browsable weekday reference with no ride selection. Only fresh positions matching the Eastern service date and service calendar count as live.

@@ -31,12 +31,12 @@ const atlasStops=Object.fromEntries(lineF.map((code,i)=>[code,{y:40+i*608/12}]))
 lineM.slice(4).forEach((code,i)=>{atlasStops[code]={y:40+(i+4)*608/12};});
 const points=runInNewContext(app.slice(atlasFrom,atlasTo)+"\n;atlasY",
   {STATIONS:atlasStops,LINE_F:lineF,LINE_M:lineM});
-assert.equal(points(40),25,"northern endpoint");
-assert.equal(points(648),325,"southern endpoint");
-assert.equal(points(40,"M"),25, "shared trunk station stays aligned on both lines");
-assert.match(app,/const ATLAS_MAJOR = new Set\(\["01","03","04"/,
+assert.equal(points(40),26,"northern endpoint");
+assert.equal(points(648),482,"southern endpoint");
+assert.equal(points(40,"M"),26, "shared trunk station stays aligned on both lines");
+assert.match(app,/const trunk = LINE_F.includes/,
   "key shared trunk stations remain labeled");
-assert.ok(points(244)<200,"branch atlas uses station-spaced schematic coordinates");
+assert.ok(points(244)<205,"branch atlas uses station-spaced schematic coordinates");
 assert.match(app,/function FollowLens\(/);
 assert.match(app,/\(train.y-prevY\)\/\(nextY-prevY\)/,
   "fresh GPS position projects into the correct between-stop segment");
@@ -44,7 +44,7 @@ assert.match(app,/const estimated = t.ghost \|\| t.signalLost \|\| !t.ts/,
   "atlas distinguishes stale reporting from verified train positions");
 assert.match(app,/function BranchAtlas\(/);
 assert.match(app,/viewBox="0 0 390 284"/,"ride lens stays within short bounded viewport");
-assert.match(app,/viewBox="0 0 390 350"/,"system atlas fits within a 350px SVG viewport");
+assert.match(app,/viewBox="0 0 360 508"/,"system atlas uses taller phone geometry");
 assert.match(app,/const focused = !!activeTrain && !overview/,
   "an explicitly active ride defaults to Follow Lens");
 assert.match(app,/setOverviewTrip\(value \? myTripId : null\)/,
@@ -85,3 +85,16 @@ for(const path of ["ride_ribbon_widget.xml","ride_ribbon_widget_nord.xml"]) {
   assert.match(xml,/android:height="5dp"|android:layout_height="5dp"/);
 }
 console.log("VRE Follow Lens / Branch Atlas / confirmed-boarded widget ribbon: PASS");
+
+const markers = runInNewContext(app.slice(atlasFrom,atlasTo)+"\n;atlasTrainMarkers",
+  {STATIONS:atlasStops, LINE_F:lineF, LINE_M:lineM});
+const cluster = markers(Array.from({length:6}, (_,i)=>({line:"F", y:648-i})));
+assert.equal(cluster.length,6);
+for (let i=0;i<cluster.length;i++) {
+  assert.ok(cluster[i].markerX < 220 && cluster[i].markerY <= 482);
+  if (i) assert.ok(cluster[i].markerY - cluster[i-1].markerY >= 44);
+}
+assert.match(app,/aria-label=\$\{active \? "View departures at "/);
+assert.match(app,/aria-label="Reverse direction"/);
+assert.match(app,/aria-label=\$\{refreshLabel\}/);
+assert.doesNotMatch(app,/\? "On" : "Off"/);

@@ -88,7 +88,7 @@ assert.ok(app.includes('planned=${primaryPlan} nextAdvanced=${featuredAdvanced}'
   'native plan and chronological Advanced commute take precedence');
 assert.ok(app.includes('defaultDest=${primaryPlan?.profile.to || homeLeg?.to || null}'),
   'destination picker uses the selected route');
-assert.ok(app.includes('className="route-title">${STATIONS[fromStation].name} → ${STATIONS[toStation].name}'),
+assert.ok(app.includes('<span>${STATIONS[fromStation].name} → ${STATIONS[toStation].name}'),
   'return leg states the boarding station without claiming the phone location');
 assert.ok(app.includes('noDepartures ? " no-departures"'),
   'exhausted service chooses compact card geometry');

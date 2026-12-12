@@ -119,3 +119,24 @@ assert.ok(config.includes('MON-FRI') && config.includes('TUE-SAT'), "weekday cro
 assert.ok(!config.includes('crons = ["* * * * *"]'), "no round-the-clock cron");
 
 console.log("VRE idle-network guards and service calendar passed");
+
+// A new feed header can carry old vehicles. Calendar, service date and the
+// individual position timestamp must agree before any surface calls it live.
+const sat = Date.parse("2026-12-12T15:56:00Z");
+const mon = Date.parse("2026-12-14T12:12:00Z");
+const sample = (ts, num = "310") => ({
+  tripId: VRECore.SCHEDULE.trips.find(t => t.num === num).trip, num, ts,
+  serviceDate: VRECore.serviceDateKey(ts)
+});
+const parked = ["300","322","302","324"].map(n => sample(sat,n));
+assert.equal(VRECore.currentReports(parked,sat).length,0);
+assert.ok(VRECore.scheduleRows(sat,VRECore.liveTrainIndex(parked)).every(r => !r.live && r.status === "none"));
+assert.equal(VRECore.currentReports([sample(mon), sample(mon-300001), sample(mon+61000),
+  {...sample(mon),serviceDate:"20261211"}, {...sample(mon),ts:null}],mon).length,1);
+assert.equal(VRECore.scheduleRows(mon,VRECore.liveTrainIndex([sample(mon)]))
+  .filter(r=>r.status==="live").length,1);
+const partialDay = Date.parse("2026-12-28T12:00:00Z");
+assert.deepEqual(Array.from(VRECore.currentReports([sample(partialDay,"300"),sample(partialDay)],partialDay),t=>t.num),["310"]);
+assert.ok(VRECore.scheduleRows(partialDay,{}).every(row=>VRECore.SCHEDULE.sTrains.has(row.num)));
+assert.doesNotMatch(page,/Schematic view ·|Dashed markers show|Tap a station dot|refresh now/);
+console.log("Closed days, reduced service and stale vehicle suppression passed");

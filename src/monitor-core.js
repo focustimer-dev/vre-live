@@ -361,6 +361,16 @@
     return !SCHEDULE.noService.includes(serviceDateKey(d.getTime()));
   }
 
+  function currentReports(trains, now) {
+    if (!isServiceDay(new Date(now))) return [];
+    const date = serviceDateKey(now);
+    const reduced = SCHEDULE.reducedService.includes(date);
+    return trains.filter(t => !t.ghost && !t.signalLost && Number.isFinite(t.ts) &&
+      now - t.ts >= -60000 && now - t.ts <= 300000 &&
+      (!t.serviceDate || t.serviceDate === date) && serviceDateKey(t.ts) === date &&
+      (!reduced || SCHEDULE.sTrains.has(String(t.num))));
+  }
+
   /**
    * Merge the embedded timetable with live trains for "now".
    * Returns rows sorted by first departure:
@@ -371,13 +381,15 @@
     const d = new Date(now);
     const midnight = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
     const service = isServiceDay(d);
-    return SCHEDULE.trips.map(t => {
+    const reduced = SCHEDULE.reducedService.includes(serviceDateKey(now));
+    return SCHEDULE.trips.filter(t => !reduced || SCHEDULE.sTrains.has(t.num)).map(t => {
       const first = midnight + t.stops[0][1] * 60000;
       const last = midnight + t.stops[t.stops.length - 1][1] * 60000;
-      const live = (liveByTrip && liveByTrip[t.trip]) || null;
+      const report = liveByTrip?.[t.trip];
+      const live = service && report && currentReports([report], now).length ? report : null;
       let status;
-      if (live) status = "live";
-      else if (!service) status = "none";
+      if (!service) status = "none";
+      else if (live) status = "live";
       else if (now > last + 20 * 60000) status = "done";
       else if (now < first) status = "soon";
       else status = "quiet";
@@ -571,5 +583,5 @@
 
   g.VRECore = { rideStatus, remainingStops, reconcileTrains, liveTrainIndex, serviceDateKey, parseFeed, parseAlerts, assemble, resolveStop, projectXY, estimateDelay,
     distToXY, schedStopsMs, schedPositionNow, nextDepartures, stationBoard, driftPosition,
-    STATIONS, LINE_F, LINE_M, SCHEDULE, isServiceDay, scheduleRows };
+    STATIONS, LINE_F, LINE_M, SCHEDULE, isServiceDay, scheduleRows, currentReports };
 })(typeof window !== "undefined" ? window : globalThis);

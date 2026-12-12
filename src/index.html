@@ -173,7 +173,6 @@
   .global-alert-copy strong{display:block;font-size:var(--fs-3)}
   .global-alert-copy small{display:block;color:var(--muted);font-size:var(--fs-2);
     margin-top:4px;line-height:1.4}
-  .global-alert-row input[type="checkbox"]{width:22px;height:22px;flex:none;accent-color:var(--accent)}
   .global-alert-row input:disabled{opacity:.4}
   .global-alert-lead{padding:12px 2px}
   .global-alert-section{font-size:var(--fs-2);font-weight:700;color:var(--muted);
@@ -379,7 +378,6 @@
   .fld input:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
   .srow:disabled{cursor:default}
   .train.ghost{cursor:pointer}
-  .foot{display:flex; justify-content:space-between; align-items:center; padding:14px 4px 0; color:var(--meta-on-bg); font-size:var(--fs-1)}
   .empty{padding:34px 20px; text-align:center; color:var(--muted); font-size:var(--fs-2)}
   .err{margin-top:12px; border:1px solid var(--red); background:var(--danger-bg); color:var(--red);
     border-radius:12px; padding:11px 14px; font-size:var(--fs-2)}
@@ -477,7 +475,6 @@
   .chosen .choice-dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--fg)}
   .ride-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
   .ride-actions button{min-height:44px;padding:10px;font-size:var(--fs-2)}
-  .map-position-note{flex-basis:100%;font-size:var(--fs-1)}
   .brow{cursor:pointer}
   .eta-big{font-size:clamp(30px,11vw,52px)}
 
@@ -771,24 +768,20 @@
   .lens-arrival{padding:1px 16px 10px;color:var(--muted);font-size:var(--fs-2)}
   .lens-arrival strong{color:var(--fg)}
   /* B / Branch Atlas: two lines, schematic rather than geographical length. */
-  .branch-atlas{padding:3px 4px 4px}
-  .atlas-label{font:600 11px system-ui,sans-serif;fill:var(--map-label-major)}
+  .branch-atlas{padding:0}
+  .atlas-label{font-weight:600;font-size:14.5px;fill:var(--map-label-major)}
+  .atlas-label.selected{font-size:16px;font-weight:800;fill:var(--action-fg)}
   .atlas-station{cursor:pointer;outline:none}
-  .atlas-station:focus-visible .atlas-station-dot,.atlas-station[aria-pressed="true"] .atlas-station-dot{
-    stroke:var(--focus);stroke-width:3;r:6}
-  .atlas-station-name{min-height:44px;padding:0 8px;color:var(--fg);font-size:var(--fs-2);
-    display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .atlas-station-name .btn{min-height:44px;flex-shrink:0}
+  .atlas-station:focus-visible .atlas-station-dot{stroke:var(--focus);stroke-width:4}
   .board-tomorrow{padding:10px 0 2px}
   .board-tomorrow h2{font-size:var(--fs-3);margin:0}
   .board-tomorrow p{font-size:var(--fs-2);color:var(--muted);margin:4px 0}
   .atlas-label.destination{font-weight:800;fill:var(--map-highlight)}
   .atlas-train{cursor:pointer;outline:none}
   .atlas-halo{transition:stroke-width .12s ease}
-  .atlas-train-num{font:800 11px system-ui,sans-serif;pointer-events:none}
+  .atlas-train-num{font-weight:800;font-size:14px;pointer-events:none}
   .atlas-train:focus-visible .atlas-halo,.atlas-train:focus .atlas-halo{
     stroke:var(--focus);stroke-width:3.5}
-  .atlas-caption{font-size:var(--fs-1);color:var(--muted);padding:0 8px 7px;text-align:right}
   .follow-lens svg [role=button]{cursor:pointer;outline:none}
   .follow-lens svg [role=button]:focus-visible circle:nth-child(2),
   .follow-lens svg [role=button]:focus circle:nth-child(2){
@@ -799,7 +792,6 @@
   .journey-views{background:var(--surface-hover)}
   .journey-views button{font-size:var(--fs-2);padding:0 9px}
   @media (max-width:355px){
-    .atlas-label{font-size:10.5px}
     .journey-title strong{font-size:18px}
     .journey-views button{padding:0 7px}
   }
@@ -816,8 +808,6 @@
     background:var(--sheet-bg);color:var(--fg);border:1px solid var(--border);
     border-radius:15px;box-shadow:0 12px 30px var(--card-shadow)}
   .ride-alert-title{font-size:var(--fs-3);font-weight:800;letter-spacing:-.01em}
-  .ride-alert-intro{font-size:var(--fs-2);line-height:1.4;color:var(--muted);
-    margin:3px 0 9px}
   .ride-alert-option{appearance:none;display:flex;align-items:center;justify-content:space-between;
     width:100%;min-height:60px;gap:10px;padding:8px 2px;
     text-align:left;font:inherit;color:var(--fg);background:transparent;
@@ -826,9 +816,6 @@
   .ride-alert-option small{display:block;font-size:var(--fs-1);margin-top:3px;
     color:var(--muted);line-height:1.3}
   .ride-alert-option:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
-  .ride-alert-option .ride-alert-state{font-size:var(--fs-2);color:var(--muted);
-    font-weight:750;min-width:27px;text-align:right}
-  .ride-alert-option .ride-alert-state.on{color:var(--green)}
   .ride-alert-option.lock-option{cursor:default}
   .ride-alert-option.lock-option .icon-btn{min-width:44px;min-height:44px;
     border:0;border-radius:10px;color:var(--muted);background:transparent}
@@ -843,6 +830,34 @@
     font-size:var(--fs-2);font-weight:650;text-align:center}
   .commute-focus .commute-focus-actions{margin-top:0;border-top:1px solid var(--line-separator);padding-top:4px;gap:4px;justify-content:space-between}
   .commute-focus .commute-focus-actions .btn{padding:6px 4px;font-size:14px;border-color:transparent}
+  .sched .srow .mid .l1{white-space:normal;overflow-wrap:anywhere}
+  .sched-filters{gap:3px;padding:8px}
+  .sched-filters .chip{min-height:44px;min-width:44px;padding:5px 6px;border-color:transparent;border-radius:10px}
+  .sched-filters .chip.on{font-weight:750}
+  .hdr{padding:0 0 8px;min-height:52px}
+  .waiting-actions{grid-template-columns:auto 1fr;align-items:center}
+  .waiting-actions .glyph{grid-column:1;grid-row:1}
+  .waiting-actions .btn{grid-column:2}
+  .waiting-card .card-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .glyph{appearance:none;display:inline-grid;place-items:center;flex:none;min-width:44px;min-height:44px;
+    padding:0;border:0;background:none;color:var(--fg);cursor:pointer;border-radius:50%}
+  .glyph svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .glyph:active{background:var(--card-2)}
+  .glyph:focus-visible{outline:2px solid var(--focus)}
+  .glyph:disabled{opacity:.4;cursor:default}
+  .dot.paused{background:var(--muted);animation:none;box-shadow:none}
+  .feed-controls,.route-title{display:flex;align-items:center;gap:6px}
+  .route-title{justify-content:space-between;padding-bottom:0}
+  .route-title .glyph{margin:-5px -9px -5px 0}
+  .commute-focus-label{margin-top:8px}
+  .switch-mark,.global-alert-row input[type="checkbox"]{display:inline-flex;align-items:center;
+    flex:none;appearance:none;width:40px;height:24px;padding:3px;border-radius:16px;
+    background:var(--muted);color:var(--bg);cursor:pointer}
+  .switch-mark:before,.global-alert-row input[type="checkbox"]:before{content:"";display:block;
+    width:18px;height:18px;border-radius:50%;background:currentColor}
+  .switch-mark.enabled,.global-alert-row input[type="checkbox"]:checked{justify-content:flex-end;
+    background:var(--green);color:var(--map-ink)}
+  .glyph[aria-pressed=true]{color:var(--green)}
 </style>
 </head>
 <body>
@@ -1213,6 +1228,16 @@
     return !SCHEDULE.noService.includes(serviceDateKey(d.getTime()));
   }
 
+  function currentReports(trains, now) {
+    if (!isServiceDay(new Date(now))) return [];
+    const date = serviceDateKey(now);
+    const reduced = SCHEDULE.reducedService.includes(date);
+    return trains.filter(t => !t.ghost && !t.signalLost && Number.isFinite(t.ts) &&
+      now - t.ts >= -60000 && now - t.ts <= 300000 &&
+      (!t.serviceDate || t.serviceDate === date) && serviceDateKey(t.ts) === date &&
+      (!reduced || SCHEDULE.sTrains.has(String(t.num))));
+  }
+
   /**
    * Merge the embedded timetable with live trains for "now".
    * Returns rows sorted by first departure:
@@ -1223,13 +1248,15 @@
     const d = new Date(now);
     const midnight = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
     const service = isServiceDay(d);
-    return SCHEDULE.trips.map(t => {
+    const reduced = SCHEDULE.reducedService.includes(serviceDateKey(now));
+    return SCHEDULE.trips.filter(t => !reduced || SCHEDULE.sTrains.has(t.num)).map(t => {
       const first = midnight + t.stops[0][1] * 60000;
       const last = midnight + t.stops[t.stops.length - 1][1] * 60000;
-      const live = (liveByTrip && liveByTrip[t.trip]) || null;
+      const report = liveByTrip?.[t.trip];
+      const live = service && report && currentReports([report], now).length ? report : null;
       let status;
-      if (live) status = "live";
-      else if (!service) status = "none";
+      if (!service) status = "none";
+      else if (live) status = "live";
       else if (now > last + 20 * 60000) status = "done";
       else if (now < first) status = "soon";
       else status = "quiet";
@@ -1423,7 +1450,7 @@
 
   g.VRECore = { rideStatus, remainingStops, reconcileTrains, liveTrainIndex, serviceDateKey, parseFeed, parseAlerts, assemble, resolveStop, projectXY, estimateDelay,
     distToXY, schedStopsMs, schedPositionNow, nextDepartures, stationBoard, driftPosition,
-    STATIONS, LINE_F, LINE_M, SCHEDULE, isServiceDay, scheduleRows };
+    STATIONS, LINE_F, LINE_M, SCHEDULE, isServiceDay, scheduleRows, currentReports };
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 
@@ -1920,7 +1947,6 @@
   }
 
   const fmtClock = ms => new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-  const fmtAge = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${s % 60}s`; };
   const minsTo = (t, now) => Math.max(0, Math.round((t - now) / 60000));
   // relative-first time: minutes within 90m, clock time beyond
   const fmtWhen = (t, now) => {
@@ -1973,6 +1999,7 @@
       fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M9 6l6 6-6 6"/>
     </svg>`;
+  const ToggleMark = ({ on }) => html`<span aria-hidden="true" className=${"switch-mark" + (on ? " enabled" : "")}></span>`;
   const FlipIcon = () => html`
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
       strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -2322,7 +2349,7 @@
               <button className="btn ghost today-skip" onClick=${() => {
                 onAction("skipToday", ""); onSelect(null);
               }}>Not riding today</button>
-              <button className="btn ghost" onClick=${() => onSelect(null)}>Done</button>
+              <button className="glyph" aria-label="Close planner" onClick=${() => onSelect(null)}><${XIcon} /></button>
             </div>`}
         </div>
       </div>`;
@@ -2574,7 +2601,11 @@
       <div className=${"card commute-focus" + (noDepartures ? " no-departures" : "") + (nextAdvanced && !nextAdvanced.today ? " future-commute" : "")}
         aria-label=${planned ? "Upcoming planned commute" : "Next departure"}>
         <div className="commute-focus-content">
-          <div className="route-title">${STATIONS[fromStation].name} → ${STATIONS[toStation].name}</div>
+          <div className="route-title">
+            <span>${STATIONS[fromStation].name} → ${STATIONS[toStation].name}</span>
+            ${!planned && html`<button type="button" className="glyph" onClick=${onFlip}
+              aria-label="Reverse direction" title="Reverse direction"><${FlipIcon} /></button>`}
+          </div>
           ${planned && html`
             <div className="commute-focus-route" role="status">
               Train ${planned.train} · ${forecast.state === "needs-travel-time" ? "Set travel time"
@@ -2607,24 +2638,24 @@
                 </button>`;
             })}
           ` : nextAdvanced && !nextAdvanced.today ? html`
-            <div className="commute-focus-headline">${clock(nextAdvanced.dep)}</div>
-            <div className="commute-focus-train">${futureDate(nextAdvanced.dep)} · Train ${nextAdvanced.train}</div>
+            <div className="commute-focus-label">${!service ? "No service today" : "Next commute"}</div>
+            <div className="commute-focus-train">${futureDate(nextAdvanced.dep)} · ${clock(nextAdvanced.dep)}<div className="meta">Train ${nextAdvanced.train}</div></div>
           ` : html`
             <div className="commute-focus-headline empty">
               ${service ? "No departures remaining today." : "No VRE service today."}
             </div>`}
-          <div className="commute-focus-actions">
+          ${(departures.length > 3 || planRows.length > 0) && html`<div className="commute-focus-actions">
             ${!showDetails && departures.length > 3 && html`
               <button type="button" className="btn ghost" aria-expanded=${allTrains}
                 onClick=${() => setAllTrains(!allTrains)}>${allTrains ? "Show fewer" : "All trains"}</button>`}
-            ${!planned && html`<button type="button" className="btn ghost" onClick=${onFlip}>Reverse</button>`}
+
             ${planRows.length > 0 && html`
               <button type="button" className="btn ghost commute-options"
                 aria-expanded=${showDetails} aria-controls="inline-commute-blueprint"
                 onClick=${() => setShowDetails(!showDetails)}>
                 Leave by <${Chevron} open=${showDetails} />
               </button>`}
-          </div>
+          </div>`}
           ${showDetails && html`
             <div className="commute-extra" id="inline-commute-blueprint">
                 <div className="commute-extra-label">Choose a departure for your leave-by time</div>
@@ -2792,7 +2823,7 @@
             ${rides.length} ride${rides.length === 1 ? "" : "s"} ended by you · arrival punctuality not measured
           </div>
           <div style=${{ marginTop: 12 }}>
-            <button className="btn outline" onClick=${onDismiss}>Done</button>
+            <button className="glyph" aria-label="Dismiss ride summary" onClick=${onDismiss}><${XIcon} /></button>
           </div>
         </div>
       </div>`;
@@ -3009,38 +3040,37 @@
     </div>`;
   }
 
-  // B: Branch Atlas. Its compact geometry deliberately discards geographic
-  // distance while retaining real station topology, train identity and status.
-  const ATLAS_MAJOR = new Set(["01","03","04","05","06","09","0C","SP","0D","0F","12"]);
+  // Equal stop spacing. The central lanes are reserved for train numbers.
   function atlasY(y, line = "F") {
-    // Schematic spacing, not geographical distance: each station keeps
-    // enough vertical room for legible labels on a compact phone.
     const codes = line === "M" ? LINE_M : LINE_F;
-    if (y <= STATIONS[codes[0]].y) return 25;
-    for (let i=1;i<codes.length;i++) {
+    if (y <= STATIONS[codes[0]].y) return 26;
+    for (let i=1; i<codes.length; i++) {
       const a=STATIONS[codes[i-1]].y, b=STATIONS[codes[i]].y;
-      if (y <= b) return 25 + ((i-1) + Math.max(0,Math.min(1,(y-a)/(b-a))))*25;
+      if (y <= b) return 26 + (i-1 + (y-a)/(b-a))*38;
     }
-    return 25 + (codes.length-1)*25;
+    return 26 + (codes.length-1)*38;
   }
-  function atlasPath(codes,line) {
-    return codes.map((c,i) => `${i ? "L" : "M"}${STATIONS[c].x},${atlasY(STATIONS[c].y,line)}`).join(" ");
+  function atlasX(y, line) {
+    const side = line === "M" ? -1 : 1;
+    return 180 + side * (3 + 57 * Math.min(1, Math.max(0,(y-140)/38)));
   }
   function atlasTrainMarkers(items) {
     const groups = { F: [], M: [] };
     for (const train of items) {
-      if (groups[train.line]) groups[train.line].push(train);
+      if (groups[train.line] && Number.isFinite(train.y)) groups[train.line].push(train);
     }
     return Object.values(groups).flatMap(group => {
       group.sort((a,b) => a.y-b.y);
-      let last = -30;
-      const markers = group.map(t => {
-        const y = Math.max(30, atlasY(t.y,t.line), last + 31);
-        last = y;
-        return { ...t, markerX: t.line === "M" ? 40 : 350, markerY: y };
+      const step = Math.min(46, 456 / Math.max(1, group.length-1));
+      let last = 26 - step;
+      return group.map((t,i) => {
+        const y = atlasY(t.y, t.line);
+        // Keep badges clear of the fork at Alexandria.
+        const target = y > 140 && y < 190 ? 190 : y;
+        last = Math.min(482 - (group.length-i-1)*step, Math.max(last+step, target));
+        const markerX = last < 160 ? (t.line === "M" ? 48 : 108) : (t.line === "M" ? 154 : 206);
+        return { ...t, markerX, markerY: last, anchorX: atlasX(y, t.line), anchorY: y };
       });
-      const overflow = Math.max(0, last - 325);
-      return markers.map(t => ({...t, markerY:Math.max(24,t.markerY-overflow)}));
     });
   }
   function BranchAtlas({ trains, ghosts, selected, myTripId, ride, activeTrain, now, onPick, onViewStation }) {
@@ -3049,37 +3079,55 @@
     const markers = atlasTrainMarkers([...all.values()]);
     const focusedLine = all.get(selected || myTripId)?.line;
     const [stationCode, setStationCode] = useState(null);
-    const toggleStation = code => setStationCode(current => current === code ? null : code);
+    const choose = code => {
+      if (stationCode === code && onViewStation) onViewStation(code);
+      else setStationCode(code);
+    };
     return html`<div className="branch-atlas">
-      <svg className="atlas-svg" viewBox="0 0 390 350" role="group"
-        aria-label="Compact VRE system atlas showing Fredericksburg and Manassas lines and selectable train positions">
-        <path d=${atlasPath(LINE_F,"F")} fill="none" stroke=${LINE_COLOR.F}
-          strokeWidth=${focusedLine === "F" ? 6 : 4.5} strokeLinecap="round" strokeLinejoin="round"
-          opacity=${focusedLine && focusedLine !== "F" ? .28 : .9}/>
-        <path d=${atlasPath(LINE_M,"M")} fill="none" stroke=${LINE_COLOR.M}
-          strokeWidth=${focusedLine === "M" ? 6 : 4.5} strokeLinecap="round" strokeLinejoin="round"
-          opacity=${focusedLine && focusedLine !== "M" ? .28 : .9}/>
+      <svg className="atlas-svg" viewBox="0 0 360 508" role="group" aria-label="VRE stations and trains">
+        ${["M","F"].map(line => html`
+          <path key=${line} d=${line === "M" ? "M177 26V140L120 178V368" : "M183 26V140L240 178V482"}
+            fill="none" stroke=${LINE_COLOR[line]} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"
+            opacity=${focusedLine && focusedLine !== line ? .42 : 1}/>`)}
+        ${markers.map(t => html`
+          <path key=${t.tripId} d=${`M${t.anchorX},${t.anchorY} L${t.markerX},${t.markerY}`}
+            stroke=${LINE_COLOR[t.line]} strokeWidth="1.8" fill="none" opacity=".72"/>`)}
         ${Object.entries(STATIONS).map(([code,station]) => {
-          const major = ATLAS_MAJOR.has(code) || code === ride?.dest;
-          const side = LINE_M.indexOf(code) > 3 ? -1 : 1;
-          const y = atlasY(station.y, side < 0 ? "M" : "F");
+          const trunk = LINE_F.includes(code) && LINE_M.includes(code);
+          const line = !trunk && LINE_M.includes(code) ? "M" : "F";
+          const left = line === "M";
+          const y = atlasY(station.y, line);
+          const x = trunk ? 180 : atlasX(y,line);
+          const active = stationCode === code;
+          const color = trunk ? "var(--fg)" : LINE_COLOR[line];
+          const lines = active && !trunk && station.name.length > 10 && !station.name.includes("/")
+            ? station.name.split(" ") : station.name.split(" / ");
+          const labelX = left ? x-14 : x+14;
+          const width = trunk ? 156 : 108;
+          const start = left ? 4 : x+8;
+          const major = trunk || code === ride?.dest || code === "SP" || code === "12";
           return html`<g key=${code} className="atlas-station" role="button" tabIndex="0"
-            aria-label=${station.name} aria-pressed=${stationCode === code}
-            onClick=${() => toggleStation(code)}
-            onKeyDown=${event => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                toggleStation(code);
-              }
+            aria-label=${active ? "View departures at " + station.name : station.name} aria-pressed=${active}
+            onClick=${() => choose(code)}
+            onKeyDown=${e => {
+              if (e.key === "Escape") setStationCode(null);
+              if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(code); }
             }}>
-            <rect x=${station.x - 24} y=${y - 12} width="48" height="24" fill="transparent"/>
-            <circle className="atlas-station-dot" cx=${station.x} cy=${y} r=${major ? 5.2 : 3.1}
-              fill="var(--map-ink)" stroke=${side < 0 ? LINE_COLOR.M : LINE_COLOR.F}
-              strokeWidth="2"/>
-            ${major && html`<text x=${station.x + side * 12} y=${y+4}
-              textAnchor=${side<0?"end":"start"}
-              className=${"atlas-label" + (code===ride?.dest?" destination":"")}>
-              ${station.name}</text>`}
+            <rect x=${left ? 0 : x-13} y=${y-19} width=${left ? x+13 : 373-x} height="38" fill="transparent"/>
+            ${active && html`<circle cx=${x} cy=${y} r="14" fill=${color} opacity=".18"/>`}
+            <circle className="atlas-station-dot" cx=${x} cy=${y} r=${active ? 8 : major ? 6.5 : 5}
+              fill=${active ? color : "var(--map-ink)"} stroke=${color} strokeWidth=${active ? 3 : 2.8}/>
+            ${active && html`
+              <rect x=${start} y=${y-18} width=${width} height="36" rx="9" fill="var(--action-bg)"/>
+              <path d=${`M${start+width-13} ${y-5}l5 5-5 5`} stroke="var(--action-fg)" strokeWidth="2" fill="none"/>`}
+            ${lines.map((name,i) => {
+              const limit = width - (active ? 26 : 8);
+              const long = name.length * (active ? 8.7 : 8) > limit;
+              return html`<text key=${i} x=${active ? start+6 : labelX} y=${y+5+(lines.length>1 ? i*15-7.5 : 0)}
+                textAnchor=${!active && left ? "end" : "start"}
+                textLength=${long ? limit : undefined} lengthAdjust="spacingAndGlyphs"
+                className=${"atlas-label" + (active ? " selected" : code===ride?.dest ? " destination" : "")}>${name}</text>`;
+            })}
           </g>`;
         })}
         ${markers.map(t => {
@@ -3093,23 +3141,15 @@
             aria-label=${`Train ${t.num}, ${estimated ? "position unconfirmed" : "reported position"}. Select train.`}
             onClick=${()=>onPick(t.tripId)}
             onKeyDown=${e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();onPick(t.tripId);} }}>
-            <path d=${`M${t.x},${atlasY(t.y,t.line)} L${t.markerX},${t.markerY}`}
-              stroke=${color} strokeWidth="1.4" fill="none" opacity=".40"/>
             <circle cx=${t.markerX} cy=${t.markerY} r="22" fill="transparent"/>
-            <circle className="atlas-halo" cx=${t.markerX} cy=${t.markerY} r="16"
-              fill="var(--map-ink)" stroke=${selectedTrain?"var(--map-highlight)":color}
+            <circle className="atlas-halo" cx=${t.markerX} cy=${t.markerY} r="19"
+              fill=${estimated ? "var(--map-ink)" : color} stroke=${selectedTrain?"var(--map-highlight)":color}
               strokeWidth=${selectedTrain?3:2} strokeDasharray=${estimated?"3 3":null}/>
             <text x=${t.markerX} y=${t.markerY+4} textAnchor="middle"
-              className="atlas-train-num" fill=${color}>${t.num}</text>
+              className="atlas-train-num" fill=${estimated ? color : "var(--map-ink)"}>${t.num}</text>
           </g>`;
         })}
       </svg>
-      <div className="atlas-station-name">
-        <span role="status">${stationCode ? STATIONS[stationCode].name : "Tap a station dot to see its name"}</span>
-        ${stationCode && onViewStation && html`<button type="button" className="btn ghost"
-          onClick=${() => onViewStation(stationCode)}>View departures</button>`}
-      </div>
-      <div className="atlas-caption">Schematic view · Distances not to scale</div>
     </div>`;
   }
 
@@ -3127,7 +3167,7 @@
     const nextTime = !nextStop ? "" : nextState.phase === "atStop" ? "Stopped here" : nextState.phase === "uncertain" ? "Time unconfirmed" : nextState.left < -90000 ? "Time unconfirmed" : nextState.left <= 70000 ? "Due" : `${Math.ceil(nextState.left/60000)} min`;
     const nextLabel = nextState && nextState.phase === "atStop" ? "At" : fresh ? "Next stop" : "Scheduled next";
     const focused = !!activeTrain && !overview;
-    return html`<div className="journey" style=${activeTrain ? { "--accent": LINE_COLOR[activeTrain.line] } : null}>
+    return html`<div className="map-journey" style=${activeTrain ? { "--accent": LINE_COLOR[activeTrain.line] } : null}>
       ${activeTrain && html`<div className="journey-head">
         <div className="journey-title">
           <svg className="journey-icon" viewBox="0 0 38 46" fill="none" aria-hidden="true">
@@ -3176,11 +3216,11 @@
     const service = isServiceDay(new Date(now));
     const shown = rows.filter(r => r.dir === dir && (lineF === "all" || r.line === lineF));
 
-    // live-first: running trains pinned on top, then the now line, then upcoming;
+    // Only fresh observations are pinned above the time line.
     // finished trains collapse into a stub at the bottom
-    const running = shown.filter(r => r.status === "live" || r.status === "quiet")
+    const running = shown.filter(r => service && r.status === "live")
       .sort((a, b) => a.first - b.first);
-    const upcoming = shown.filter(r => r.status === "soon" || r.status === "none");
+    const upcoming = shown.filter(r => r.status === "soon" || r.status === "none" || r.status === "quiet");
     const earlier = shown.filter(r => r.status === "done");
 
     const statusChip = r => {
@@ -3195,8 +3235,7 @@
         <//>`;
       }
       if (r.status === "soon") return html`<span className="badge">${fmtWhen(r.first, now)}</span>`;
-      if (r.status === "quiet") return html`<span className="badge dim">no signal</span>`;
-      if (r.status === "none") return html`<span className="badge dim">${fmtClock(r.first)}</span>`;
+      if (r.status === "quiet") return html`<span className="badge dim">Scheduled</span>`;
       return html`<span className="badge dim">done</span>`;
     };
 
@@ -3207,8 +3246,9 @@
       return html`
         <${React.Fragment} key=${r.trip}>
           <button className=${"srow" + (r.status === "done" ? " done" : "")}
-            onClick=${() => onPickLive(r.trip)}
-            aria-label=${`Choose train ${r.num}`}>
+            onClick=${() => service ? onPickLive(r.trip) : setOpen(isOpen ? null : r.trip)}
+            aria-expanded=${service ? undefined : isOpen}
+            aria-label=${service ? `Choose train ${r.num}` : `Weekday stops for train ${r.num}`}>
             <span className="numchip" style=${{ background: LINE_COLOR[r.line] }}>${r.num}</span>
             <span className="mid">
               <span className="l1">${origin} <span style=${{ color: "var(--muted-2)" }}>to</span> ${r.head}</span>
@@ -3216,8 +3256,8 @@
                 ? `next ${STATIONS[r.live.nextStop].name}`
                 : `${fmtClock(r.first)} → ${fmtClock(r.last)}`}</span>
             </span>
-            <span className="right">${statusChip(r)}</span>
-            <${Chevron} />
+            ${service && html`<span className="right">${statusChip(r)}</span>`}
+            <${Chevron} open=${isOpen} />
           </button>
           ${isOpen && r.status !== "live" && html`
             <div className="sexp">
@@ -3246,7 +3286,7 @@
             style=${lineF === "M" ? { background: LINE_COLOR.M, borderColor: LINE_COLOR.M, color: "var(--map-ink)" } : { color: "var(--line-M)" }}
             onClick=${() => setLineF("M")}>MSS</button>
         </div>
-        ${!service && html`<div className="banner">No VRE service today (weekday-only schedule shown).</div>`}
+
         <div className="sched">
           ${running.length > 0 && html`
             <${React.Fragment} key="running">
@@ -3406,7 +3446,7 @@
       "No scheduled or live arrival time available";
     return html`
       <div className="card waiting-card" role="region" aria-label="Boarding station arrival">
-        <div className="card-h">Train ${waiting.num} · ${station}${waiting.destination && " → " + STATIONS[waiting.destination].name}</div>
+        <div className="card-h"><span>Train ${waiting.num} · ${station}${waiting.destination && " → " + STATIONS[waiting.destination].name}</span>${lockButton}</div>
         <div className="waiting-body">
           <div className="waiting-countdown" role="timer" aria-label=${(waiting.destination ? "Departure in " : "Estimated train arrival: ") + number}>${number}</div>
           <div className="meta">${waiting.destination ? "Departs " + station : "Train " + waiting.num} ${arrival.eta != null
@@ -3416,9 +3456,10 @@
           </div>
           <div className="waiting-actions">
             <button className="btn" onClick=${onBoard}>${waiting.destination ? "I’m on this train" : "I've boarded · choose destination"}</button>
-            <button className="btn outline" onClick=${onStop}>${waiting.destination ? "Back to trains" : "Stop waiting"}</button>
+            <button className="glyph" onClick=${onStop} aria-label=${waiting.destination ? "Back to trains" : "Stop waiting"}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+            </button>
           </div>
-          ${lockButton}
           ${lockError}
         </div>
       </div>`;
@@ -3459,12 +3500,12 @@ const ExitTrainIcon = () => html`
       <div className="ride-quick-actions" role="group" aria-label="Ride actions">
         <button type="button" className="ride-control" onClick=${onSwitchTrain}
           aria-label="Change train" title="Change train">
-          <${TransferTrainIcon} /> Change train
+          <${TransferTrainIcon} />
         </button>
         <button type="button" className="ride-control ride-exit"
           onClick=${() => onLeave(true)}
           aria-label="I'm off the train" title="I'm off the train">
-          <${ExitTrainIcon} /> I’m off
+          <${ExitTrainIcon} />
         </button>
       </div>`;
   }
@@ -3572,20 +3613,18 @@ return html`
               role="region" aria-label="Ride alert options" ref=${popupRef}
               style=${{ left: popupAnchor.left, top: popupAnchor.top }}>
               <div className="ride-alert-title">Ride alerts</div>
-              <div className="ride-alert-intro">Choose what happens while following this train.</div>
+
               <button type="button" className="ride-alert-option"
                 aria-pressed=${notify}
                 onClick=${() => { onNotify(); setSnackbar("Updating arrival alerts…"); }}>
                 <span><strong>Arrival alerts</strong><small>Notify before your stop</small></span>
-                <span className=${"ride-alert-state" + (notify ? " on" : "")}>
-                  ${notify ? "On" : "Off"}</span>
+                <${ToggleMark} on=${notify} />
               </button>
               ${canWake && html`
                 <button type="button" className="ride-alert-option"
                   aria-pressed=${wake} onClick=${onWake}>
                   <span><strong>Keep screen awake</strong><small>While VRE Live is visible</small></span>
-                  <span className=${"ride-alert-state" + (wake ? " on" : "")}>
-                    ${wake ? "On" : "Off"}</span>
+                  <${ToggleMark} on=${wake} />
                 </button>`}
               ${lockButton && html`
                 <div className="ride-alert-option lock-option">
@@ -3664,8 +3703,8 @@ ${lockError}
         <div className="grab" aria-hidden="true"></div>
         <div className="row">
           <div><div className="tnum">Change train</div>
-            <div className="meta">Select a different train, then choose where to get off.</div></div>
-          <button ref=${closeRef} type="button" className="btn ghost"
+          </div>
+          <button ref=${closeRef} type="button" className="glyph"
             onClick=${onClose} aria-label="Close train picker"><${XIcon} /></button>
         </div>
         <div className="switch-trains-list" role="group" aria-label="Other trains">
@@ -3689,7 +3728,7 @@ ${lockError}
         </div>
         <div className="switch-actions">
           <button className="btn outline" type="button" onClick=${onBrowse}>Full schedule</button>
-          <button className="btn ghost" type="button" onClick=${onClose}>Cancel</button>
+
         </div>
       </div>`;
   }
@@ -3732,7 +3771,7 @@ ${lockError}
             ${train.ghost && html`<div className="stale-note">Timetable only · live position unavailable</div>`}
             ${!train.ghost && staleMin(train, now) && html`<div className="stale-note">Last GPS fix ${staleMin(train, now)}m ago</div>`}
           </div>
-          <button ref=${closeRef} className="btn ghost" onClick=${onClose} aria-label="Close destination picker"><${XIcon} /></button>
+          <button ref=${closeRef} className="glyph" onClick=${onClose} aria-label="Close destination picker"><${XIcon} /></button>
         </div>
         <div className="meta" style=${{ marginTop: 14, color: "var(--fg)", fontWeight: 600 }}>${waiting ? "Where are you waiting?" : boardingNow ? "You've boarded. Where will you get off?" : "Where will you get off?"}</div>
         ${boardingNow && html`<div className="meta" style=${{ marginTop: 5 }}>
@@ -3896,7 +3935,7 @@ ${lockError}
         setData(assembled);
         setFetchedAt(Date.now());
         setError(null);
-        setDevlog(recordDev(assembled.trains, assembled.feedTs || Date.now()));
+        setDevlog(recordDev(VRECore.currentReports(assembled.trains, Date.now()), assembled.feedTs || Date.now()));
       } catch (e) {
         setError("Couldn't reach the VRE feeds. Retrying at the next cycle.");
       }
@@ -3949,7 +3988,10 @@ ${lockError}
     }, [myTrip]);
     useEffect(() => { lsSet("vre-live-board", boardSta); }, [boardSta]);
 
-    const trains = data ? data.trains : [];
+    // A successful refresh may still contain yesterday's train positions.
+    const serviceToday = isServiceDay(new Date(now));
+    const trains = useMemo(() => VRECore.currentReports(data?.trains || [], now),
+      [data, Math.floor(now / 10000), serviceToday]);
     const liveByTrip = useMemo(() => VRECore.liveTrainIndex(trains), [trains]);
     const schedRows = useMemo(() => scheduleRows(now, liveByTrip), [Math.floor(now / 30000), liveByTrip]);
     // ghost trains: in their service window but not reporting -> scheduled position
@@ -4039,13 +4081,13 @@ ${lockError}
     }, [lockBridge, lockTripKey]);
     const lockLabel = lockState === "on" ? "Hide from lock screen" : "Show on lock screen";
     const lockControl = compact => lockBridge && lockTripKey && html`
-      <button className=${compact ? "icon-btn" + (lockState === "on" ? " on" : "") : "btn ghost"}
+      <button className=${"icon-btn glyph" + (lockState === "on" ? " on" : "")}
         aria-label=${lockLabel} title=${lockLabel} aria-pressed=${lockState === "on"}
         onClick=${() => lockBridge.postMessage(lockState === "on" ? "hide" : "show")}>
-        ${compact ? html`<svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+        ${compact ? html`<${ToggleMark} on=${lockState === "on"} />` : html`<svg width="17" height="17" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2" />
-        </svg>` : lockLabel}
+        </svg>`}
       </button>`;
     const lockError = lockState === "blocked" && html`<div className="meta">Allow notifications in Android settings.</div>`;
     const boardRows = useMemo(() => tab === "board" ? VRECore.stationBoard(boardSta, now, liveByTrip, 8) : [],
@@ -4182,8 +4224,9 @@ ${lockError}
 
     const servicePaused = !activeRide && !automaticServiceWindow(now);
     const age = fetchedAt ? now - fetchedAt : null;
-    const health = !fetchedAt ? "dead" : error || age > REFRESH_MS + 60000 ? "stale" : "live";
-    const nextIn = fetchedAt ? Math.max(0, REFRESH_MS - (now - lastFetch.current)) : 0;
+    const health = !serviceToday || servicePaused ? "paused" : !fetchedAt ? "dead" : error || age > REFRESH_MS + 60000 ? "stale" : "live";
+    const cooldown = Math.max(0, Math.ceil((MIN_FETCH_GAP - (now - lastFetch.current)) / 1000));
+    const refreshLabel = cooldown ? "Refresh available in " + cooldown + " seconds" : "Refresh live data";
 
     const pick = id => { setSelected(id === selected ? null : id); setPicking(false); };
     const toggleNotify = async () => {
@@ -4358,8 +4401,13 @@ ${lockError}
         <div className="hdr">
           <h1><span className=${"dot " + (health === "live" ? "" : health)}></span>
             <${TrainIcon} size=${20} /> VRE Live</h1>
-          <div className="sub">
-            ${servicePaused ? "Live refresh paused" : fetchedAt ? html`<span>updated ${fmtAge(age)} ago<br/>next in ${Math.ceil(nextIn / 1000 / 60)}m</span>` : "connecting…"}
+          <div className="sub feed-controls">
+            <span>${!serviceToday ? new Intl.DateTimeFormat("en-US",{ timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric" }).format(now) : servicePaused ? "Paused" :
+              fetchedAt ? "Updated " + fmtClock(fetchedAt) : "Connecting…"}</span>
+            ${serviceToday && html`<button className="glyph" aria-label=${refreshLabel} title=${refreshLabel}
+              onClick=${() => refresh()} disabled=${cooldown > 0}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1.6 6" /></svg>
+            </button>`}
           </div>
         </div>
 
@@ -4444,45 +4492,36 @@ ${lockError}
             />`
         : tab === "map" ? html`
           <div className="card system-map-card">
-            <div className="card-h">System map · ${trains.length} train${trains.length === 1 ? "" : "s"} reporting</div>
+            <div className="card-h">System map${trains.length ? " · " + trains.length + " live" : ""}</div>
             <div className="map-wrap">
               <${Map} trains=${trains} ghosts=${ghostTrains} selected=${selected}
                 myTripId=${myTrain && myTrain.tripId} myTrain=${myTrain} ride=${ride} now=${now} onPick=${pick}
                 onViewStation=${station => { setBoardSta(station); setBoardFromMap(true); setTab("board"); }} />
-              ${!data && html`<div className="meta">${servicePaused ? "Live refresh is paused." : error || "Loading live data…"}</div>`}
+
             </div>
-            <div className="map-legend" aria-label="Map marker legend">
-              <span><i className="map-key solid" aria-hidden="true"></i>Live feed</span>
-              <span><i className="map-key scheduled" aria-hidden="true"></i>Timetable estimate</span>
-              <span className="map-position-note">Dashed markers show unconfirmed positions.</span>
-            </div>
+            ${!myTrip && (trains.length > 0 || ghostTrains.length > 0) && html`
+              <div className="map-legend" aria-label="Map marker legend">
+                ${trains.length > 0 && html`<span><i className="map-key solid" aria-hidden="true"></i>Live</span>`}
+                ${ghostTrains.length > 0 && html`<span><i className="map-key scheduled" aria-hidden="true"></i>Scheduled</span>`}
+              </div>`}
           </div>`
         : tab === "sched" ? html`
           <div className="card">
-            <div className="card-h">Today's schedule</div>
+            <div className="card-h">${serviceToday ? "Today’s schedule" : "Weekday reference"}</div>
             <${ScheduleCard} rows=${schedRows} now=${now} onPickLive=${id => { pick(id); }} />
           </div>`
         : html`
           <div className="card">
-            <div className="card-h">Departure board</div>
-            ${boardFromMap && html`<button type="button" className="btn ghost"
-              onClick=${() => { setBoardFromMap(false); setTab("map"); }}>Back to map</button>`}
+            <div className="card-h row">Departure board
+            ${boardFromMap && html`<button type="button" className="glyph" aria-label="Back to map" title="Back to map"
+              onClick=${() => { setBoardFromMap(false); setTab("map"); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>`}</div>
             <${BoardCard} station=${boardSta} rows=${boardRows} now=${now}
               onStation=${setBoardSta} onPickLive=${id => { pick(id); }} />
           </div>`}
 
         ${error && html`<div className="err">${error}</div>`}
 
-        <div className="foot">
-          <span>Feed ${data && data.feedTs ? "stamped " + fmtClock(data.feedTs) : ""}</span>
-          <button className="btn ghost" onClick=${() => refresh()}
-            disabled=${now - lastFetch.current < MIN_FETCH_GAP}>
-            ${now - lastFetch.current < MIN_FETCH_GAP
-              ? `refresh in ${Math.ceil((MIN_FETCH_GAP - (now - lastFetch.current)) / 1000)}s`
-              : "refresh now"}</button>
-        </div>
-
-${switchTrainOpen && myTrip && html`
+        ${switchTrainOpen && myTrip && html`
           <${SwitchTrainSheet} rows=${schedRows} currentTrain=${myTrain} now=${now}
             onPick=${tripId => {
               setSwitchTrainOpen(false); setSelected(tripId); setPicking(false);
