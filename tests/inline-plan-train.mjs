@@ -70,8 +70,8 @@ const card = app.slice(app.indexOf("  function CommuteCard("),
   app.indexOf("  \/\* ---------------- departure board", app.indexOf("  function CommuteCard(")));
 assert.match(card, /aria-expanded=\$\{showDetails\} aria-controls="inline-commute-blueprint"/,
   "one collapsed control expands the inline blueprint");
-assert.match(card, /Plan train <\$\{Chevron\} open=\$\{showDetails\} \/>/,
-  "the primary button is labeled Plan train");
+assert.match(card, /Leave by <\$\{Chevron\} open=\$\{showDetails\} \/>/,
+  "leave-by planning is separate from tracking");
 assert.doesNotMatch(card, /More options|Fewer options|onChangePlan|onOtherPlans/,
   "no duplicate more-options or secondary full-page planner button");
 assert.match(card, /setSelectedTrain\(r.num\)/, "train selection is separate from confirmation");

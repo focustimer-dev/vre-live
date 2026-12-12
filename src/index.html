@@ -161,6 +161,23 @@
   .global-alert-migrate{display:grid;gap:9px;padding:14px 0}
   .global-alert-migrate .btn{min-height:44px}
 
+  .route-title{font-size:18px;font-weight:700;line-height:1.35;padding-bottom:10px}
+  .track-row{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;
+    text-align:left;font:inherit;color:var(--fg);background:none;border:0;
+    border-top:1px solid var(--line-separator);padding:12px 0;cursor:pointer}
+  .track-row strong{display:block;font-size:clamp(19px,5.7vw,24px);letter-spacing:-.03em;
+    margin:2px 0;font-variant-numeric:tabular-nums}
+  .train-id{font-size:15px;font-weight:700;color:var(--meta-ink)}
+  @media(max-width:360px){.commute-focus.card .commute-focus-content{padding:14px 12px 10px}
+    .track-action{padding:12px 10px}}
+  .train-detail{font-size:14px;color:var(--muted)}
+  .track-action{padding:12px 15px;font-size:15px;font-weight:700;border-radius:12px;
+    background:var(--card-2);border:1px solid var(--border)}
+  .track-row:first-of-type .track-action,.track-row:active .track-action{
+    background:var(--action-bg);color:var(--action-fg);border-color:transparent}
+  .track-row:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .ride-quick-actions{flex-wrap:wrap}
+  .ride-quick-actions .ride-control{gap:6px;font:inherit;font-size:14px;font-weight:650}
   .waiting-card{margin-bottom:12px}
   .waiting-body{padding:14px 16px 16px}
   .waiting-countdown{font-size:clamp(32px,11vw,46px);font-weight:800;letter-spacing:-.04em;
@@ -648,7 +665,7 @@
   :root[data-theme="electric-stars"] .commute-focus-actions{
     margin-top:12px}
   :root[data-theme="electric-stars"] .commute-focus-actions .commute-options{
-    background:var(--action-bg);color:var(--action-fg);
+    background:transparent;color:var(--fg);
     border-color:transparent;min-height:44px;font-weight:750;
     box-shadow:none}
   :root[data-theme="electric-stars"] .commute-focus-actions .commute-options[aria-expanded="true"]{
@@ -803,6 +820,8 @@
     border-radius:12px;background:var(--card-2);color:var(--fg);
     border:1px solid var(--border);box-shadow:0 10px 24px var(--card-shadow);
     font-size:var(--fs-2);font-weight:650;text-align:center}
+  .commute-focus .commute-focus-actions{margin-top:0;border-top:1px solid var(--line-separator);padding-top:4px;gap:4px;justify-content:space-between}
+  .commute-focus .commute-focus-actions .btn{padding:6px 4px;font-size:14px;border-color:transparent}
 </style>
 </head>
 <body>
@@ -2434,20 +2453,37 @@
       </section>`;
   }
 
-  function CommuteCard({ from, to, now, liveByTrip, onFlip, onPlanTrain,
-      planned, replacement, nextAdvanced, returning, travelOverride, initialExpanded = false }) {
+  // Use the same freshness and passed-stop rules in the picker and countdown.
+  function trackingRows(from, to, now, liveByTrip) {
+    const fresh = Object.create(null);
+    for (const [trip, train] of Object.entries(liveByTrip || {})) {
+      if (VRECore.rideStatus(train, from, now).fresh) fresh[trip] = train;
+    }
+    return nextDepartures(from, to, now, fresh, 32).filter(row =>
+      !fresh[row.trip] || VRECore.rideStatus(fresh[row.trip], from, now).phase !== "passed");
+  }
+
+  function CommuteCard({ from, to, now, liveByTrip, onFlip, onPlanTrain, onTrack,
+      planned, replacement, nextAdvanced, travelOverride, initialExpanded = false }) {
     const fromStation = planned?.profile.from || replacement?.profile.from || nextAdvanced?.profile.from || from;
     const toStation = planned?.profile.to || replacement?.profile.to || nextAdvanced?.profile.to || to;
     const candidateProfile = planned?.profile || replacement?.profile || nextAdvanced?.profile || null;
-    const rows = useMemo(() => nextDepartures(fromStation, toStation, now, liveByTrip, 32),
+    const rows = useMemo(() => trackingRows(fromStation, toStation, now, liveByTrip),
       [fromStation, toStation, Math.floor(now / 15000), liveByTrip]);
     const preferred = candidateProfile?.preferredTrains || [];
     const planRows = (candidateProfile && preferred.length
       ? rows.filter(r => preferred.includes(r.num)) : rows)
       .filter(() => !nextAdvanced || nextAdvanced.today || !!planned).slice(0, 4);
+    const [allTrains, setAllTrains] = useState(false);
+    const departures = nextAdvanced && !nextAdvanced.today && !planned && !replacement ? [] : rows;
+    const preferredTrain = planned?.train || nextAdvanced?.train;
+    const visibleRows = allTrains ? departures : departures.filter((r, i) =>
+      i < 3 || r.num === preferredTrain);
     const noDepartures = !planned && !nextAdvanced && rows.length === 0;
     const service = isServiceDay(new Date(now));
-    const [showDetails, setShowDetails] = useState(initialExpanded);
+    const [expanded, setShowDetails] = useState(initialExpanded);
+    const showDetails = expanded && planRows.length > 0;
+    useEffect(() => { setAllTrains(false); }, [fromStation, toStation]);
     const [selectedTrain, setSelectedTrain] = useState(
       nextAdvanced?.today ? nextAdvanced.train : planned?.train || null);
     const [showMarey, setShowMarey] = useState(() => lsGet("vre-live-marey", false));
@@ -2498,67 +2534,60 @@
       <div className=${"card commute-focus" + (noDepartures ? " no-departures" : "") + (nextAdvanced && !nextAdvanced.today ? " future-commute" : "")}
         aria-label=${planned ? "Upcoming planned commute" : "Next departure"}>
         <div className="commute-focus-content">
-          <div className="commute-focus-label">
-            ${planned ? "YOUR NEXT COMMUTE" : nextAdvanced
-              ? nextAdvanced.profile.name + " · NEXT COMMUTE"
-              : returning ? "RETURN FROM " + STATIONS[fromStation].name
-              : "NEXT TO " + STATIONS[toStation].name}
-          </div>
-          ${planned ? html`
-            <div className="commute-focus-headline" role="status">
-              ${forecast.state === "needs-travel-time" ? "Set travel time"
-                : delayed ? "Leave by " + clock(originalLeaveBy)
+          <div className="route-title">${STATIONS[fromStation].name} → ${STATIONS[toStation].name}</div>
+          ${planned && html`
+            <div className="commute-focus-route" role="status">
+              Train ${planned.train} · ${forecast.state === "needs-travel-time" ? "Set travel time"
                 : forecast.state === "leave-now" ? "Leave now"
-                : "Leave by " + clock(forecast.leaveBy)}
+                : "Leave by " + clock(delayed ? originalLeaveBy : forecast.leaveBy)}
             </div>
-            <div className="commute-focus-train">Train ${planned.train} · ${delayed ? "Live estimate " + clock(forecast.predicted) : clock(forecast.scheduled)}</div>
-            <div className="commute-focus-route">${STATIONS[fromStation].name} → ${STATIONS[toStation].name}</div>
             ${forecast.confidence === "delay-unconfirmed" && html`
-              <div className="commute-focus-warning" role="status">
-                Delay estimate can change. Leave-by uses the timetable.
-              </div>`}
-          ` : replacement ? html`
-            <div className="commute-focus-headline">Train ${replacement.missed} has departed</div>
-            <div className="commute-focus-train">Next train ${replacement.train} · ${clock(replacement.dep)}</div>
-            <div className="commute-focus-route">${STATIONS[fromStation].name} → ${STATIONS[toStation].name}</div>
-            <button type="button" className="btn" onClick=${() => onPlanTrain({
+              <div className="commute-focus-warning">Leave-by uses the timetable until the delay is confirmed.</div>`}`}
+          ${replacement && html`
+            <div className="commute-focus-warning">Train ${replacement.missed} has departed.</div>
+            <button type="button" className="btn ghost" onClick=${() => onPlanTrain({
               profile: replacement.profile, from: fromStation, to: toStation,
               train: replacement.train, today: true
-            }, replacement.minutes)}>Switch to this train</button>
-          ` : nextAdvanced ? html`
-            <div className="commute-focus-headline">
-              ${nextAdvanced.today ? clock(nextAdvanced.dep)
-                : futureDate(nextAdvanced.dep) + " · " + clock(nextAdvanced.dep)}
-            </div>
-            <div className="commute-focus-train">Train ${nextAdvanced.train} · Timetable</div>
-            <div className="commute-focus-route">${STATIONS[fromStation].name} → ${STATIONS[toStation].name}</div>
-          ` : rows.length ? html`
-            <div className="commute-focus-headline">${fmtClock(rows[0].dep)}</div>
-            <div className="commute-focus-train">Train ${rows[0].num} · ${fmtWhen(rows[0].dep, now)}</div>
-            <div className="commute-focus-route">${STATIONS[fromStation].name} → ${STATIONS[toStation].name}</div>
-            ${rows[0].live && rows[0].dev >= 120000 && html`
-              <div className="commute-focus-warning">Running +${Math.round(rows[0].dev / 60000)}m late</div>`}
+            }, replacement.minutes)}>Plan train ${replacement.train} · ${clock(replacement.dep)}</button>`}
+          ${showDetails ? null : visibleRows.length ? html`
+            ${visibleRows.map(r => {
+              const estimate = waitingArrival({ dest: fromStation, scheduled: r.dep }, liveByTrip[r.trip], now);
+              const live = estimate.source === "live";
+              const delay = live && r.dev >= 120000 ? " +" + Math.round(r.dev / 60000) + "m" : "";
+              return html`
+                <button type="button" key=${r.trip} className="track-row"
+                  onClick=${() => onTrack(r, fromStation, toStation)}>
+                  <span>
+                    <span className="train-id">Train ${r.num}${preferredTrain === r.num ? planned ? " · Planned" : " · Saved" : ""}</span>
+                    <strong>${clock(estimate.eta)}${estimate.minutes != null && estimate.minutes < 90
+                      ? estimate.minutes ? " · in " + estimate.minutes + "m" : " · Due" : ""}</strong>
+                    <span className="train-detail">${live ? "Live" + delay : "Scheduled"} · <span style=${{ whiteSpace: "nowrap" }}>Arrives ${clock(r.arr)}</span></span>
+                  </span>
+                  <span className="track-action">Track</span>
+                </button>`;
+            })}
+          ` : nextAdvanced && !nextAdvanced.today ? html`
+            <div className="commute-focus-headline">${clock(nextAdvanced.dep)}</div>
+            <div className="commute-focus-train">${futureDate(nextAdvanced.dep)} · Train ${nextAdvanced.train}</div>
           ` : html`
             <div className="commute-focus-headline empty">
               ${service ? "No departures remaining today." : "No VRE service today."}
-            </div>
-            <div className="commute-focus-route">${STATIONS[fromStation].name} → ${STATIONS[toStation].name}</div>`}
+            </div>`}
           <div className="commute-focus-actions">
-            <button type="button" className="btn ghost commute-options"
-              aria-expanded=${showDetails} aria-controls="inline-commute-blueprint"
-              onClick=${() => setShowDetails(!showDetails)}>
-              Plan train <${Chevron} open=${showDetails} />
-            </button>
+            ${!showDetails && departures.length > 3 && html`
+              <button type="button" className="btn ghost" aria-expanded=${allTrains}
+                onClick=${() => setAllTrains(!allTrains)}>${allTrains ? "Show fewer" : "All trains"}</button>`}
+            ${!planned && html`<button type="button" className="btn ghost" onClick=${onFlip}>Reverse</button>`}
+            ${planRows.length > 0 && html`
+              <button type="button" className="btn ghost commute-options"
+                aria-expanded=${showDetails} aria-controls="inline-commute-blueprint"
+                onClick=${() => setShowDetails(!showDetails)}>
+                Leave by <${Chevron} open=${showDetails} />
+              </button>`}
           </div>
           ${showDetails && html`
             <div className="commute-extra" id="inline-commute-blueprint">
-              <div className="commute-extra-actions">
-                ${!planned && html`<button type="button" className="btn ghost" onClick=${onFlip}>
-                  Swap direction
-                </button>`}
-              </div>
-              ${planRows.length > 0 ? html`
-                <div className="commute-extra-label">Choose a departure</div>
+                <div className="commute-extra-label">Choose a departure for your leave-by time</div>
                 ${planRows.map(r => html`
                   <button key=${r.trip} className=${"srow plan-choice" + (selectedTrain === r.num ? " chosen" : "")}
                     aria-pressed=${selectedTrain === r.num} aria-label=${`Select train ${r.num} to plan`}
@@ -2571,12 +2600,6 @@
                     <span className="right"><span className="badge">${fmtWhen(r.dep, now)}</span></span>
                     <${Chevron} />
                   </button>`)}
-              ` : nextAdvanced && !nextAdvanced.today ? html`
-                <div className="meta commute-plan-note">
-                  Next saved departure: ${futureDate(nextAdvanced.dep)} at ${clock(nextAdvanced.dep)}.
-                  Confirm that train on its service day.
-                </div>`
-              : html`<div className="meta commute-plan-note">No future departures remain today on this route.</div>`}
               <div className="commute-plan-travel" role="group"
                 aria-labelledby="commute-plan-travel-label">
                 <label id="commute-plan-travel-label" className="commute-plan-travel-label"
@@ -3336,22 +3359,24 @@
       arrival.phase === "due" ? "Due now" :
       arrival.phase === "passed" ? "Train passed" :
       arrival.phase === "overdue" ? "Awaiting update" : "ETA unavailable";
-    const confidence = arrival.source === "live" ? "Live arrival estimate" :
+    const confidence = waiting.destination
+      ? arrival.source === "live" ? "Live departure estimate" : "Scheduled · Live departure unconfirmed"
+      : arrival.source === "live" ? "Live arrival estimate" :
       arrival.source === "schedule" ? "Timetable estimate · live arrival unconfirmed" :
       "No scheduled or live arrival time available";
     return html`
       <div className="card waiting-card" role="region" aria-label="Boarding station arrival">
-        <div className="card-h">Waiting at ${station} · Train ${waiting.num}</div>
+        <div className="card-h">Train ${waiting.num} · ${station}${waiting.destination && " → " + STATIONS[waiting.destination].name}</div>
         <div className="waiting-body">
-          <div className="waiting-countdown" role="timer" aria-label=${"Estimated train arrival: " + number}>${number}</div>
-          <div className="meta">Train ${waiting.num} ${arrival.eta != null
-            ? "expected at " + fmtClock(arrival.eta) : "arrival not available"}</div>
+          <div className="waiting-countdown" role="timer" aria-label=${(waiting.destination ? "Departure in " : "Estimated train arrival: ") + number}>${number}</div>
+          <div className="meta">${waiting.destination ? "Departs " + station : "Train " + waiting.num} ${arrival.eta != null
+            ? "at " + fmtClock(arrival.eta) : "arrival not available"}</div>
           <div className=${"meta waiting-source" + (arrival.source !== "live" ? " waiting-unconfirmed" : "")}>
             ${confidence}
           </div>
           <div className="waiting-actions">
-            <button className="btn" onClick=${onBoard}>I've boarded · choose destination</button>
-            <button className="btn outline" onClick=${onStop}>Stop waiting</button>
+            <button className="btn" onClick=${onBoard}>${waiting.destination ? "I’m on this train" : "I've boarded · choose destination"}</button>
+            <button className="btn outline" onClick=${onStop}>${waiting.destination ? "Back to trains" : "Stop waiting"}</button>
           </div>
           ${lockButton}
           ${lockError}
@@ -3394,12 +3419,12 @@ const ExitTrainIcon = () => html`
       <div className="ride-quick-actions" role="group" aria-label="Ride actions">
         <button type="button" className="ride-control" onClick=${onSwitchTrain}
           aria-label="Change train" title="Change train">
-          <${TransferTrainIcon} />
+          <${TransferTrainIcon} /> Change train
         </button>
         <button type="button" className="ride-control ride-exit"
           onClick=${() => onLeave(true)}
           aria-label="I'm off the train" title="I'm off the train">
-          <${ExitTrainIcon} />
+          <${ExitTrainIcon} /> I’m off
         </button>
       </div>`;
   }
@@ -3537,11 +3562,11 @@ return html`
             <span className=${"badge line-" + train.line}>${train.lineName}</span>
             <span className=${"badge " + statusClass}>${statusText}</span>
           </div>
-          <div className=${"eta-big" + (seen ? " hero-stale" : "")}>${hero || html`<span><span key=${mins} className="tick">${mins}</span><small>m</small></span>`}</div>
-<div className="eta-sub">
+          <div className=${"eta-big" + (seen ? " hero-stale" : "")}>${hero || html`<span><span key=${mins} className="tick">${mins}</span><small> min</small></span>`}</div>
+          <div className="eta-sub">
             <button type="button" className="ride-stop-button" onClick=${onChange}
               aria-label=${"Change destination stop from " + stop.name} title="Change stop">
-              <span>${scheduledOnly ? "Scheduled at" : arrived ? "Stopped at" : phase === "passed" ? "Your stop was" : "Destination:"}</span>
+              <span>${scheduledOnly ? "Arrives at" : arrived ? "Stopped at" : phase === "passed" ? "Your stop was" : "Destination:"}</span>
               <span className="ride-stop-target">
                 <strong>${stop.name}</strong><${Chevron} />
               </span>
@@ -3822,7 +3847,8 @@ ${lockError}
     const [waitingFor, setWaitingFor] = useState(() => lsGet("vre-waiting-train", null));
     useEffect(() => { lsSet("vre-waiting-train", waitingFor); }, [waitingFor]);
     useEffect(() => {
-      if (waitingFor && now - waitingFor.started >= 4 * 3600000) setWaitingFor(null);
+      if (waitingFor && (VRECore.serviceDateKey(waitingFor.started) !== VRECore.serviceDateKey(now) ||
+        now - Math.max(waitingFor.started, waitingFor.scheduled || 0) >= 4 * 3600000)) setWaitingFor(null);
     }, [waitingFor, now]);
     useEffect(() => {
       // Reconcile against the actual wall clock, not the previous render's
@@ -3833,7 +3859,8 @@ ${lockError}
       }
     }, [myTrip, now]);
     const activeRide = isCurrentRide(myTrip, now) ||
-      !!(waitingFor && now - waitingFor.started < 4 * 3600000 &&
+      !!(waitingFor && now - Math.max(waitingFor.started, waitingFor.scheduled || 0) < 4 * 3600000 &&
+        (!waitingFor.destination || waitingFor.scheduled - now <= 90 * 60000) &&
         VRECore.serviceDateKey(waitingFor.started) === VRECore.serviceDateKey(now));
     const historySeeded = useRef(false);
     useEffect(() => {
@@ -3875,14 +3902,17 @@ ${lockError}
           ghost: true, stops: schedStopsMs(r, now), headsign: r.head, ...p,
         };
       }).filter(Boolean), [schedRows]);
-    const selectedRow = schedRows.find(t => t.trip === selected);
-    const selTrain = liveByTrip[selected] || ghostTrains.find(t => t.tripId === selected)
+    const resolveTrain = trip => {
+      const selectedRow = schedRows.find(t => t.trip === trip);
+      return liveByTrip[trip] || ghostTrains.find(t => t.tripId === trip)
       || (selectedRow ? {
         num: selectedRow.num, tripId: selectedRow.trip, routeId: selectedRow.line === "M" ? "4" : "2",
         line: selectedRow.line, lineName: selectedRow.line === "M" ? "Manassas Line" : "Fredericksburg Line",
         dir: selectedRow.dir, headsign: selectedRow.head, ghost: true, ts: null,
         stops: schedStopsMs(selectedRow, now), ...(schedPositionNow(selectedRow, now) || {}),
       } : null);
+    };
+    const selTrain = selected ? resolveTrain(selected) : null;
     const observedTrain = myTrip ? liveByTrip[myTrip.tripId] || null : null;
     const myTrain = myTrip ? observedTrain || (myTrip.snapshot ? { ...myTrip.snapshot, signalLost: true }
       : ghostTrains.find(t => t.tripId === myTrip.tripId) || null) : null;
@@ -3992,14 +4022,13 @@ ${lockError}
       }
       setSummary(rec); setMyTrip(null); setSelected(null); setPicking(false); setSwitchTrainOpen(false);
     };
-    const startRide = async code => {
+    const startRide = async (code, train = selTrain) => {
       if (rideBusy) return;
-      if (!selTrain || !VRECore.remainingStops(selTrain, Date.now()).some(s => s.code === code)) {
+      if (!train || !VRECore.remainingStops(train, Date.now()).some(s => s.code === code)) {
         setRideStartError("That stop is no longer available for this train. Close and select the train again.");
         return;
       }
       setRideStartError(null);
-      const train = selTrain;
       const same = myTrip && (myTrip.tripId === train.tripId || myTrip.tripId === train.sourceTripId);
       if (same && myTrip.dest === code) { setSelected(null); setPicking(false); return; }
       setRideBusy(true);
@@ -4231,6 +4260,22 @@ ${lockError}
         setInlinePlan(record);
       }
     };
+    const trackDeparture = (row, from, to) => {
+      const scheduled = VRECore.SCHEDULE.trips.find(t => t.trip === row.trip);
+      if (!scheduled) return;
+      setSummary(null);
+      setWaitingFor({ trip: row.trip, num: row.num, dest: from, destination: to,
+        started: Date.now(), scheduled: schedStopsMs(scheduled, now).find(s => s.code === from)?.time });
+    };
+    const boardWaiting = () => {
+      const train = resolveTrain(waitingFor.trip);
+      const code = waitingFor.destination;
+      if (train && code && VRECore.remainingStops(train, Date.now()).some(s => s.code === code)) {
+        startRide(code, train);
+      } else {
+        setSelected(waitingFor.trip); setPicking(true);
+      }
+    };
     const todayCard = !myTrip && tab !== "preferences" && planProfile !== null &&
       typeof window.VreCommutePrefs !== "undefined" ? html`
         <${TodayCommute} profiles=${plannedProfiles}
@@ -4281,7 +4326,7 @@ ${lockError}
 
         ${waitingFor && !myTrip && html`
           <${WaitingCard} waiting=${waitingFor} train=${liveByTrip[waitingFor.trip] || null} now=${now}
-            onBoard=${() => { setSelected(waitingFor.trip); setPicking(true); }}
+            onBoard=${boardWaiting}
             onStop=${() => setWaitingFor(null)}
             lockButton=${lockControl(false)} lockError=${lockError} />`}
         ${summary && html`<${SummaryCard} rec=${summary} onDismiss=${() => setSummary(null)} />`}
@@ -4297,19 +4342,18 @@ ${lockError}
               lockActive=${lockState === "on"} lockError=${lockError} />
           </div>`}
 
-        ${planProfile !== null && todayCard}
+        ${!waitingFor && planProfile !== null && todayCard}
 
-        ${!myTrip && tab !== "preferences" && planProfile === null && html`
+        ${!waitingFor && !myTrip && tab !== "preferences" && planProfile === null && html`
           <div style=${{ marginBottom: 12 }}>
             ${homeLeg
               ? html`<${CommuteCard}
                   from=${homeLeg.from} to=${homeLeg.to}
-                  returning=${!primaryPlan && homeLeg.returning}
                   now=${now} liveByTrip=${liveByTrip}
                   planned=${primaryPlan} nextAdvanced=${featuredAdvanced} replacement=${replacement}
                   travelOverride=${planOverride}
                   onFlip=${() => setFlipDir(!homeLeg.returning)}
-                  onPlanTrain=${confirmInlinePlan} />`
+                  onTrack=${trackDeparture} onPlanTrain=${confirmInlinePlan} />`
               : html`<div className="card">
                   <div className="card-h">Set up your commute</div>
                   <p className="pref-description">Save your usual stations to show your next departures here.</p>

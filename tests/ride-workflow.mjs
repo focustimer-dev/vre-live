@@ -88,3 +88,34 @@ assert.match(app, /setRideStartError\("Couldn't start arrival tracking/,
 assert.match(app, /role="alert"/, "ride-start error is accessible in destination sheet");
 
 console.log("VRE waiting ETA and boarding transition regressions passed");
+const trackingRows = runInNewContext(app.slice(app.indexOf("  function trackingRows("),
+  app.indexOf("  function CommuteCard(")) + "\n;trackingRows",
+  { VRECore, nextDepartures: VRECore.nextDepartures });
+const morning = new Date(2026, 10, 17, 7, 10).getTime();
+const outbound = trackingRows("06", "03", morning, {}).find(r => r.num === "310");
+assert.ok(outbound);
+const observed = { ts: morning, nextStop: "06", stops: [
+  { code: "06", time: outbound.dep + 300000 }, { code: "03", time: outbound.arr + 300000 }
+]};
+const options = train => trackingRows("06", "03", morning, { [outbound.trip]: train })
+  .find(r => r.num === "310");
+assert.equal(options(observed).dep, outbound.dep + 300000);
+assert.equal(options({ ...observed, ts: morning - 360000 }).dep, outbound.dep);
+assert.equal(options({ ...observed, nextStop: "03" }), undefined);
+assert.match(app, /!waitingFor && !myTrip && tab !== "preferences" && planProfile === null/);
+const runTrack = app.slice(app.indexOf("    const trackDeparture ="), app.indexOf("    const todayCard ="));
+let waiting;
+let boarded;
+const simulation = {
+  VRECore, schedStopsMs: VRECore.schedStopsMs, now: morning, Date: { now: () => morning },
+  setSummary() {}, setWaitingFor(value) { waiting = value; },
+  resolveTrain: () => observed, startRide: (code, train) => { boarded = { code, train }; },
+  outbound
+};
+runInNewContext(runTrack + '\ntrackDeparture(outbound, "06", "03");', simulation);
+assert.equal(waiting.dest, "06");
+assert.equal(waiting.scheduled, outbound.dep);
+assert.equal(waiting.destination, "03");
+runInNewContext(runTrack + '\nboardWaiting();', { ...simulation, waitingFor: waiting });
+assert.deepEqual(boarded, { code: "03", train: observed });
+console.log("Direct departure tracking and boarding handoff passed");

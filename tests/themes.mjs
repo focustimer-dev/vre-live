@@ -195,8 +195,8 @@ assert.match(css, /:root\[data-theme="electric-stars"\] \.system-map-card\{\s*ba
   "map is a quiet flat primary surface");
 assert.match(css, /:root\[data-theme="electric-stars"\] \.tabs button\.on\{[^}]*var\(--night-plum\)/s,
   "rare plum elevation belongs to selected navigation");
-assert.match(css, /:root\[data-theme="electric-stars"\] \.commute-focus-actions \.commute-options\{[^}]*var\(--action-bg\)/s,
-  "collapsed Plan train is the sole highlighted action");
+assert.match(css, /\.track-row:first-of-type \.track-action[^{]*\{[^}]*var\(--action-bg\)/s,
+  "the first departure highlights tracking");
 assert.match(css, /\.commute-options\[aria-expanded="true"\]\{[^}]*background:var\(--card-2\)/s,
   "expanded Plan train steps back while Confirm train becomes primary");
 assert.match(css, /:root\[data-theme="electric-stars"\] \.commute-plan-confirm\{[^}]*var\(--action-bg\)/s,
