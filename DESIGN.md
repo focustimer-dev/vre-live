@@ -15,7 +15,7 @@ This document records the two shipped UI themes. The web source of truth is `src
 - **Flat map surface** `#102D49` over the background, with minimal/no perimeter border. The line colors `#FF9BA7` and `#A6CBFF` supply map color and state.
 - **Featured commute** the single restrained `#0C2742 → #102D49` gradient. Bright display time; lilac next-train identity; quiet route information. Other cards are flat.
 - **Navigation** deep navy; Velvet Plum only for selected states with an Orchid underline, not an all-purple navigation slab.
-- **Primary action** Neon Lilac with Midnight Abyss ink. In an expanded planner, the Plan train disclosure recedes; Confirm train becomes the one saturated action.
+- **Primary action** Neon Lilac with Midnight Abyss ink. Highlight Track on the first departure. While waiting, highlight I’m on this train. Leave by opens the optional planner.
 - **Accent** Cobalt for graphical signals, progress, and large treatments, not small text. Orchid Mesh is decoration or emphasis, while readable orchid `#D4A0DF` is used for small metadata.
 - **Secondary controls** neutral text and subdued outlines, not neon frames. Focus remains clearly visible in lilac, selected train markers retain their individual state, and 44px+ touch targets are preserved.
 - **Motion** existing live train movement and arrival transitions; no gratuitous card entrance animations. Respect reduced-motion settings.
@@ -23,7 +23,7 @@ This document records the two shipped UI themes. The web source of truth is `src
 
 ### Composition rules
 
-On mobile the selected commute is the single featured surface. Keep navigation chrome compact so the transit map becomes visible quickly. The map provides the visual energy, not card borders. When the planner is expanded, retain one path: choose train → set travel time → Confirm train → optional time-space chart. Do not use a background glow, border, and shadow on the same surface.
+On mobile the selected commute is the single featured surface. Keep navigation chrome compact so the transit map becomes visible quickly. The map provides the visual energy, not card borders. Show the planned train or next preferred departure first, followed by other upcoming trains. Keep the entire timetable accessible. Track opens a departure countdown. Boarding carries the chosen destination into the arrival countdown. Keep travel time, confirmation and the time-space chart inside Leave by. Do not use a background glow, border, and shadow on the same surface.
 
 ## Nord Light
 
@@ -32,3 +32,13 @@ On mobile the selected commute is the single featured surface. Keep navigation c
 ## Verification
 
 Run `npm run check` and Android CI. `tests/themes.mjs` validates token roles, contrast, native parity, map and navigation hierarchy, and Nord Light invariants. Test both themes across Map, Schedule, Board, preferences, the plan-train expansion, active rides, empty states and widgets. A pull-request debug APK cannot update an already release-signed Lab installation; main-branch signing is the upgrade path.
+
+## Commute settings
+
+One station pair defines both directions. Each direction can have its own train choices, travel and platform times, buffer and commuting days. The first saved pair supplies the default timetable. Keep optional settings collapsed and use the shared Check-ins & Alerts screen for notification timing. Clearing a commute requires confirmation and preserves other commutes, tracking and ride history.
+
+## System map and service status
+
+Keep station names outside the branches and train markers in their own lanes. Use filled numbers for fresh reports and dashed outlines for timetable positions. Selecting a station highlights its name and exposes the shortcut to departures. Use labeled, unframed icons for refresh, direction changes and dismissal. Preserve explicit language for boarding and confirming a plan.
+
+Closed days show a browsable weekday reference with no ride selection. Only fresh positions matching the Eastern service date and service calendar count as live.

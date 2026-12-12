@@ -41,8 +41,7 @@ assert.equal((appScript.match(/<\$\{RouteSetup\}/g) || []).length, 1,
 assert.equal((appScript.match(/<\$\{CommuteProfiles\}/g) || []).length, 1,
   "advanced commute editor exists only within Preferences");
 assert.match(appScript, /No alerts are enabled here/, "basic commute does not promise alerts");
-assert.match(appScript, /Automatic background departure alerts aren't active yet/,
-  "advanced commute does not promise live alerts");
+assert.doesNotMatch(appScript, /open\("advanced"\)/, "one commute settings entry");
 assert.match(appScript, /function GlobalAlertSettings\(/, "global notification settings component exists");
 assert.match(appScript, /open\("alerts"\)/, "Preferences has a Check-ins & Alerts entry");
 assert.equal((appScript.match(/Ask if I'm taking the train on my commute days/g) || []).length, 0,
@@ -132,3 +131,36 @@ assert.equal(newer.writes.length, 0, "older clients must not overwrite newer sch
 const corrupt = prefs.load(memory({ [prefs.KEY]: "not-json" }), core);
 assert.equal(corrupt.storageError, true);
 console.log("VRE offline commute profiles, migration, and Android packaging checks passed");
+
+// A single station pair owns both directions. A second routine on the same
+// line must survive editing or clearing the first, including across reloads.
+const list = prefs.journeys(plusOne, JSON.parse(route), core);
+assert.equal(list.length, 2);
+assert.equal(list[0].out.id, "legacy-morning");
+assert.equal(list[0].back.id, "legacy-return");
+assert.equal(list[1].back.id, "custom-office");
+const paired = prefs.saveJourneys(list, core);
+assert.equal(paired.profiles.length, 3);
+assert.equal(paired.profiles.find(p => p.id === "custom-office").travelMinutes, 12);
+assert.equal(prefs.save(store, paired, core), true);
+const reload = () => prefs.journeys(prefs.load(store, core), JSON.parse(route), core);
+assert.equal(reload()[1].back.id, "custom-office");
+const changed = prefs.saveJourneys([{ ...list[0], a: "12" }, list[1]], core);
+assert.ok(!changed.profiles.some(p => p.preferredTrains.includes("310")));
+assert.equal(changed.profiles.find(p => p.id === "custom-office").from, "03");
+assert.ok(prefs.save(store, prefs.saveJourneys(list.slice(1), core), core));
+assert.equal(reload().length, 1);
+assert.equal(reload()[0].back.id, "custom-office");
+assert.ok(prefs.save(store, prefs.saveJourneys([], core), core));
+assert.equal(reload().length, 0, "an old simple route cannot resurrect after clear");
+const rows = [{ num: "303" }, { num: "307" }, { num: "309" }];
+const ranked = prefs.prioritize(rows, "307");
+assert.deepEqual(Array.from(ranked, r => r.num), ["307", "303", "309"]);
+assert.equal(rows[0].num, "303");
+assert.equal(prefs.prioritize(rows, "310"), rows);
+const leave = runInNewContext(script("vre-leave-by") + "\n;globalThis").VRELeaveBy;
+const slot = prefs.nextScheduled([{ ...list[1].back, preferredTrains: ["307"] }], null,
+  Date.parse("2026-12-14T19:50:00Z"), core, leave, 1);
+assert.equal(slot.train, "307");
+assert.equal(slot.today, true);
+console.log("Unified commute migration, scoped clear and preferred trains passed");

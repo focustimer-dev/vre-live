@@ -144,6 +144,26 @@
     cursor:pointer;font:inherit;font-size:var(--fs-2);font-weight:600;
     padding:10px 2px;min-height:44px;text-align:left;width:max-content}
   .pref-back span{font-size:24px;vertical-align:-2px;margin-right:6px}
+  .route-switch{border-bottom:1px solid var(--line-separator);overflow-wrap:anywhere}
+  .route-switch summary{padding:12px 16px;cursor:pointer;font-weight:650}
+  .route-switch summary span{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-top:5px}
+  .journey{display:grid;padding:12px 16px 16px;gap:14px}
+  .journey .fld,.journey>div{min-width:0}
+  .journey .fld{font-size:14px}
+  .journey .meta{font-size:14px}
+  .journey .fld select,.journey .fld input{width:100%;min-width:0;min-height:46px}
+  .journey details{border-top:1px solid var(--line-separator)}
+  .journey summary{cursor:pointer;min-height:48px;padding:13px 0;font-weight:600;font-size:15px}
+  .journey summary span{float:right;max-width:58%;color:var(--muted);text-align:right;overflow-wrap:anywhere}
+  .journey summary:after{content:"";display:block;clear:both}
+  .journey .choices{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+  .journey .choices button{min-height:44px;min-width:44px;border:1px solid var(--border);
+    border-radius:10px;color:var(--fg);background:transparent;font:inherit;font-size:14px;padding:8px}
+  .journey .choices button[aria-pressed="true"]{background:var(--action-bg);color:var(--action-fg);font-weight:700}
+  .journey fieldset{display:grid;gap:12px;border:0;padding:8px 0;min-width:0;margin:0}
+  .journey legend{font-weight:700;color:var(--meta-ink)}
+  .journey .btn.clear-route{color:var(--red);border:0}
+  .journey :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
   .pref-description{color:var(--muted);font-size:var(--fs-2);margin:9px 16px 12px}
   .pref-choice:focus-visible,.pref-back:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
   .global-alert-body{padding:6px 14px 16px}
@@ -153,7 +173,6 @@
   .global-alert-copy strong{display:block;font-size:var(--fs-3)}
   .global-alert-copy small{display:block;color:var(--muted);font-size:var(--fs-2);
     margin-top:4px;line-height:1.4}
-  .global-alert-row input[type="checkbox"]{width:22px;height:22px;flex:none;accent-color:var(--accent)}
   .global-alert-row input:disabled{opacity:.4}
   .global-alert-lead{padding:12px 2px}
   .global-alert-section{font-size:var(--fs-2);font-weight:700;color:var(--muted);
@@ -161,6 +180,23 @@
   .global-alert-migrate{display:grid;gap:9px;padding:14px 0}
   .global-alert-migrate .btn{min-height:44px}
 
+  .route-title{font-size:18px;font-weight:700;line-height:1.35;padding-bottom:10px}
+  .track-row{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;
+    text-align:left;font:inherit;color:var(--fg);background:none;border:0;
+    border-top:1px solid var(--line-separator);padding:12px 0;cursor:pointer}
+  .track-row strong{display:block;font-size:clamp(19px,5.7vw,24px);letter-spacing:-.03em;
+    margin:2px 0;font-variant-numeric:tabular-nums}
+  .train-id{font-size:15px;font-weight:700;color:var(--meta-ink)}
+  @media(max-width:360px){.commute-focus.card .commute-focus-content{padding:14px 12px 10px}
+    .track-action{padding:12px 10px}}
+  .train-detail{font-size:14px;color:var(--muted)}
+  .track-action{padding:12px 15px;font-size:15px;font-weight:700;border-radius:12px;
+    background:var(--card-2);border:1px solid var(--border)}
+  .track-row:first-of-type .track-action,.track-row:active .track-action{
+    background:var(--action-bg);color:var(--action-fg);border-color:transparent}
+  .track-row:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .ride-quick-actions{flex-wrap:wrap}
+  .ride-quick-actions .ride-control{gap:6px;font:inherit;font-size:14px;font-weight:650}
   .waiting-card{margin-bottom:12px}
   .waiting-body{padding:14px 16px 16px}
   .waiting-countdown{font-size:clamp(32px,11vw,46px);font-weight:800;letter-spacing:-.04em;
@@ -335,13 +371,13 @@
   .fld{display:flex; flex-direction:column; gap:5px; flex:1; font-size:var(--fs-1); color:var(--muted); font-weight:600}
   .fld select{appearance:none; background:var(--bg); border:1px solid var(--border); border-radius:10px;
     color:var(--fg); font:inherit; font-size:var(--fs-2); padding:9px 10px; outline:none; width:100%}
+  .journey .fld select{appearance:auto;padding:8px 4px}
   .fld select:focus{border-color:var(--focus)}
   .fld input:not([type="checkbox"]){background:var(--bg); border:1px solid var(--border); border-radius:10px;
     color:var(--fg); font:inherit; font-size:var(--fs-2); padding:9px 10px; width:100%; min-width:0}
   .fld input:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
   .srow:disabled{cursor:default}
   .train.ghost{cursor:pointer}
-  .foot{display:flex; justify-content:space-between; align-items:center; padding:14px 4px 0; color:var(--meta-on-bg); font-size:var(--fs-1)}
   .empty{padding:34px 20px; text-align:center; color:var(--muted); font-size:var(--fs-2)}
   .err{margin-top:12px; border:1px solid var(--red); background:var(--danger-bg); color:var(--red);
     border-radius:12px; padding:11px 14px; font-size:var(--fs-2)}
@@ -439,7 +475,6 @@
   .chosen .choice-dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--fg)}
   .ride-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
   .ride-actions button{min-height:44px;padding:10px;font-size:var(--fs-2)}
-  .map-position-note{flex-basis:100%;font-size:var(--fs-1)}
   .brow{cursor:pointer}
   .eta-big{font-size:clamp(30px,11vw,52px)}
 
@@ -648,7 +683,7 @@
   :root[data-theme="electric-stars"] .commute-focus-actions{
     margin-top:12px}
   :root[data-theme="electric-stars"] .commute-focus-actions .commute-options{
-    background:var(--action-bg);color:var(--action-fg);
+    background:transparent;color:var(--fg);
     border-color:transparent;min-height:44px;font-weight:750;
     box-shadow:none}
   :root[data-theme="electric-stars"] .commute-focus-actions .commute-options[aria-expanded="true"]{
@@ -733,24 +768,20 @@
   .lens-arrival{padding:1px 16px 10px;color:var(--muted);font-size:var(--fs-2)}
   .lens-arrival strong{color:var(--fg)}
   /* B / Branch Atlas: two lines, schematic rather than geographical length. */
-  .branch-atlas{padding:3px 4px 4px}
-  .atlas-label{font:600 11px system-ui,sans-serif;fill:var(--map-label-major)}
+  .branch-atlas{padding:0}
+  .atlas-label{font-weight:600;font-size:14.5px;fill:var(--map-label-major)}
+  .atlas-label.selected{font-size:16px;font-weight:800;fill:var(--action-fg)}
   .atlas-station{cursor:pointer;outline:none}
-  .atlas-station:focus-visible .atlas-station-dot,.atlas-station[aria-pressed="true"] .atlas-station-dot{
-    stroke:var(--focus);stroke-width:3;r:6}
-  .atlas-station-name{min-height:44px;padding:0 8px;color:var(--fg);font-size:var(--fs-2);
-    display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .atlas-station-name .btn{min-height:44px;flex-shrink:0}
+  .atlas-station:focus-visible .atlas-station-dot{stroke:var(--focus);stroke-width:4}
   .board-tomorrow{padding:10px 0 2px}
   .board-tomorrow h2{font-size:var(--fs-3);margin:0}
   .board-tomorrow p{font-size:var(--fs-2);color:var(--muted);margin:4px 0}
   .atlas-label.destination{font-weight:800;fill:var(--map-highlight)}
   .atlas-train{cursor:pointer;outline:none}
   .atlas-halo{transition:stroke-width .12s ease}
-  .atlas-train-num{font:800 11px system-ui,sans-serif;pointer-events:none}
+  .atlas-train-num{font-weight:800;font-size:14px;pointer-events:none}
   .atlas-train:focus-visible .atlas-halo,.atlas-train:focus .atlas-halo{
     stroke:var(--focus);stroke-width:3.5}
-  .atlas-caption{font-size:var(--fs-1);color:var(--muted);padding:0 8px 7px;text-align:right}
   .follow-lens svg [role=button]{cursor:pointer;outline:none}
   .follow-lens svg [role=button]:focus-visible circle:nth-child(2),
   .follow-lens svg [role=button]:focus circle:nth-child(2){
@@ -761,7 +792,6 @@
   .journey-views{background:var(--surface-hover)}
   .journey-views button{font-size:var(--fs-2);padding:0 9px}
   @media (max-width:355px){
-    .atlas-label{font-size:10.5px}
     .journey-title strong{font-size:18px}
     .journey-views button{padding:0 7px}
   }
@@ -778,8 +808,6 @@
     background:var(--sheet-bg);color:var(--fg);border:1px solid var(--border);
     border-radius:15px;box-shadow:0 12px 30px var(--card-shadow)}
   .ride-alert-title{font-size:var(--fs-3);font-weight:800;letter-spacing:-.01em}
-  .ride-alert-intro{font-size:var(--fs-2);line-height:1.4;color:var(--muted);
-    margin:3px 0 9px}
   .ride-alert-option{appearance:none;display:flex;align-items:center;justify-content:space-between;
     width:100%;min-height:60px;gap:10px;padding:8px 2px;
     text-align:left;font:inherit;color:var(--fg);background:transparent;
@@ -788,9 +816,6 @@
   .ride-alert-option small{display:block;font-size:var(--fs-1);margin-top:3px;
     color:var(--muted);line-height:1.3}
   .ride-alert-option:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
-  .ride-alert-option .ride-alert-state{font-size:var(--fs-2);color:var(--muted);
-    font-weight:750;min-width:27px;text-align:right}
-  .ride-alert-option .ride-alert-state.on{color:var(--green)}
   .ride-alert-option.lock-option{cursor:default}
   .ride-alert-option.lock-option .icon-btn{min-width:44px;min-height:44px;
     border:0;border-radius:10px;color:var(--muted);background:transparent}
@@ -803,6 +828,36 @@
     border-radius:12px;background:var(--card-2);color:var(--fg);
     border:1px solid var(--border);box-shadow:0 10px 24px var(--card-shadow);
     font-size:var(--fs-2);font-weight:650;text-align:center}
+  .commute-focus .commute-focus-actions{margin-top:0;border-top:1px solid var(--line-separator);padding-top:4px;gap:4px;justify-content:space-between}
+  .commute-focus .commute-focus-actions .btn{padding:6px 4px;font-size:14px;border-color:transparent}
+  .sched .srow .mid .l1{white-space:normal;overflow-wrap:anywhere}
+  .sched-filters{gap:3px;padding:8px}
+  .sched-filters .chip{min-height:44px;min-width:44px;padding:5px 6px;border-color:transparent;border-radius:10px}
+  .sched-filters .chip.on{font-weight:750}
+  .hdr{padding:0 0 8px;min-height:52px}
+  .waiting-actions{grid-template-columns:auto 1fr;align-items:center}
+  .waiting-actions .glyph{grid-column:1;grid-row:1}
+  .waiting-actions .btn{grid-column:2}
+  .waiting-card .card-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .glyph{appearance:none;display:inline-grid;place-items:center;flex:none;min-width:44px;min-height:44px;
+    padding:0;border:0;background:none;color:var(--fg);cursor:pointer;border-radius:50%}
+  .glyph svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .glyph:active{background:var(--card-2)}
+  .glyph:focus-visible{outline:2px solid var(--focus)}
+  .glyph:disabled{opacity:.4;cursor:default}
+  .dot.paused{background:var(--muted);animation:none;box-shadow:none}
+  .feed-controls,.route-title{display:flex;align-items:center;gap:6px}
+  .route-title{justify-content:space-between;padding-bottom:0}
+  .route-title .glyph{margin:-5px -9px -5px 0}
+  .commute-focus-label{margin-top:8px}
+  .switch-mark,.global-alert-row input[type="checkbox"]{display:inline-flex;align-items:center;
+    flex:none;appearance:none;width:40px;height:24px;padding:3px;border-radius:16px;
+    background:var(--muted);color:var(--bg);cursor:pointer}
+  .switch-mark:before,.global-alert-row input[type="checkbox"]:before{content:"";display:block;
+    width:18px;height:18px;border-radius:50%;background:currentColor}
+  .switch-mark.enabled,.global-alert-row input[type="checkbox"]:checked{justify-content:flex-end;
+    background:var(--green);color:var(--map-ink)}
+  .glyph[aria-pressed=true]{color:var(--green)}
 </style>
 </head>
 <body>
@@ -1173,6 +1228,16 @@
     return !SCHEDULE.noService.includes(serviceDateKey(d.getTime()));
   }
 
+  function currentReports(trains, now) {
+    if (!isServiceDay(new Date(now))) return [];
+    const date = serviceDateKey(now);
+    const reduced = SCHEDULE.reducedService.includes(date);
+    return trains.filter(t => !t.ghost && !t.signalLost && Number.isFinite(t.ts) &&
+      now - t.ts >= -60000 && now - t.ts <= 300000 &&
+      (!t.serviceDate || t.serviceDate === date) && serviceDateKey(t.ts) === date &&
+      (!reduced || SCHEDULE.sTrains.has(String(t.num))));
+  }
+
   /**
    * Merge the embedded timetable with live trains for "now".
    * Returns rows sorted by first departure:
@@ -1183,13 +1248,15 @@
     const d = new Date(now);
     const midnight = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
     const service = isServiceDay(d);
-    return SCHEDULE.trips.map(t => {
+    const reduced = SCHEDULE.reducedService.includes(serviceDateKey(now));
+    return SCHEDULE.trips.filter(t => !reduced || SCHEDULE.sTrains.has(t.num)).map(t => {
       const first = midnight + t.stops[0][1] * 60000;
       const last = midnight + t.stops[t.stops.length - 1][1] * 60000;
-      const live = (liveByTrip && liveByTrip[t.trip]) || null;
+      const report = liveByTrip?.[t.trip];
+      const live = service && report && currentReports([report], now).length ? report : null;
       let status;
-      if (live) status = "live";
-      else if (!service) status = "none";
+      if (!service) status = "none";
+      else if (live) status = "live";
       else if (now > last + 20 * 60000) status = "done";
       else if (now < first) status = "soon";
       else status = "quiet";
@@ -1383,7 +1450,7 @@
 
   g.VRECore = { rideStatus, remainingStops, reconcileTrains, liveTrainIndex, serviceDateKey, parseFeed, parseAlerts, assemble, resolveStop, projectXY, estimateDelay,
     distToXY, schedStopsMs, schedPositionNow, nextDepartures, stationBoard, driftPosition,
-    STATIONS, LINE_F, LINE_M, SCHEDULE, isServiceDay, scheduleRows };
+    STATIONS, LINE_F, LINE_M, SCHEDULE, isServiceDay, scheduleRows, currentReports };
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 
@@ -1447,8 +1514,62 @@
       ids.add(p.id);
       profiles.push(p);
     }
-    return { version: 1, profiles };
+    return { version: 1, profiles, ...(Array.isArray(raw?.pairs) ? { pairs: raw.pairs } : {}) };
   }
+  // The ordered list owns station pairs. Android still receives directional profiles.
+  // Pair only matching directions, keeping extra routines for the same stations distinct.
+  function journeys(record, legacy, core) {
+    const pool = [...record.profiles];
+    const result = [];
+    const take = (from, to, id) => {
+      const i = pool.findIndex(p => p.from === from && p.to === to && (!id || id === p.id));
+      return i < 0 ? null : pool.splice(i, 1)[0];
+    };
+    const add = (a, b, ids) => {
+      if (!choices(core, a, b).length && !choices(core, b, a).length) return;
+      const out = ids && !ids[0] ? null : take(a, b, ids?.[0]);
+      const back = ids && !ids[1] ? null : take(b, a, ids?.[1]);
+      if (!ids || out || back) result.push({ a, b, out, back });
+    };
+    if (Array.isArray(record.pairs)) {
+      for (const pair of record.pairs) {
+        if (Array.isArray(pair?.ids)) add(pair.a, pair.b, pair.ids);
+      }
+    } else if (legacy) add(legacy.a, legacy.b);
+    while (pool.length) {
+      const first = pool[0];
+      const options = choices(core, first.from, first.to);
+      if (!options.length) { pool.shift(); continue; }
+      const reverse = options.every(t => t.departureMinutes >= 720);
+      if (reverse) add(first.to, first.from);
+      else add(first.from, first.to);
+    }
+    return result;
+  }
+
+  function saveJourneys(list, core) {
+    const profiles = [], pairs = [];
+    for (const { a, b, out, back } of list) {
+      const ids = [out, back].map((p, index) => {
+        const from = index ? b : a, to = index ? a : b;
+        if ((!p && (out || back)) || !choices(core, from, to).length) return null;
+        const leg = p || { ...blank(from, to), name: index ? "Return commute" : "Morning commute",
+          checkIn: index ? "14:45" : "06:45" };
+        profiles.push({ ...leg, from, to });
+        return leg.id;
+      });
+      if (!ids.some(Boolean)) return null;
+      pairs.push({ a, b, ids });
+    }
+    const next = normalizeRecord({ profiles, pairs }, core);
+    return profiles.length <= 32 && next.profiles.length === profiles.length ? next : null;
+  }
+
+  function prioritize(rows, train) {
+    const i = rows.findIndex(r => r.num === train);
+    return i > 0 ? [rows[i], ...rows.slice(0, i), ...rows.slice(i + 1)] : rows;
+  }
+
   function migrateLegacy(route, core) {
     if (!route || typeof route !== "object") return { version: 1, profiles: [] };
     return normalizeRecord({ profiles: [
@@ -1533,7 +1654,7 @@
     return { returning, reason,
       from: returning ? route.b : route.a, to: returning ? route.a : route.b };
   }
-  // Choose the next configured Advanced Commute by actual Eastern departure time,
+  // Choose the next configured Commute by actual Eastern departure time,
   // not live-feed activity or the Android check-in state. Future dates are previews
   // only: native planning is deliberately day-scoped.
   function nextScheduled(profiles, day, now, core, leaveBy, horizonDays = 8) {
@@ -1580,7 +1701,7 @@
     return best;
   }
 
-  g.VRECommutes = Object.freeze({ KEY, choices, normalizeProfile, normalizeRecord,
+  g.VRECommutes = Object.freeze({ KEY, choices, journeys, saveJourneys, prioritize, normalizeProfile, normalizeRecord,
     migrateLegacy, load, save, upsert, remove, blank, homeLeg, nextScheduled });
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
@@ -1826,7 +1947,6 @@
   }
 
   const fmtClock = ms => new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-  const fmtAge = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${s % 60}s`; };
   const minsTo = (t, now) => Math.max(0, Math.round((t - now) / 60000));
   // relative-first time: minutes within 90m, clock time beyond
   const fmtWhen = (t, now) => {
@@ -1879,6 +1999,7 @@
       fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M9 6l6 6-6 6"/>
     </svg>`;
+  const ToggleMark = ({ on }) => html`<span aria-hidden="true" className=${"switch-mark" + (on ? " enabled" : "")}></span>`;
   const FlipIcon = () => html`
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
       strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -1914,156 +2035,143 @@
   }
 
   /* ---------------- commute card ---------------- */
-  function RouteSetup({ initial, onSave, onCancel }) {
-    const [a, setA] = useState(initial ? initial.a : "07");
-    const [b, setB] = useState(initial ? initial.b : "01");
-    const served = useMemo(() => VRECore.SCHEDULE.trips.some(t => {
-      const iA = t.stops.findIndex(s => s[0] === a), iB = t.stops.findIndex(s => s[0] === b);
-      return iA >= 0 && iB >= 0 && iA !== iB;
-    }), [a, b]);
-    const sel = (val, set, label) => html`
-      <label className="fld">
-        <span>${label}</span>
-        <select value=${val} onChange=${e => set(e.target.value)}>
+  function RouteSetup({ list, index, onSave, onCancel }) {
+    const original = list[index];
+    const [a, setA] = useState(original?.a || "07");
+    const [b, setB] = useState(original?.b || "01");
+    const [legs, setLegs] = useState(() => [
+      original?.out || { ...VRECommutes.blank(a, b), name: "Morning commute" },
+      original?.back || { ...VRECommutes.blank(b, a), name: "Return commute", checkIn: "14:45" }
+    ]);
+    const [makeDefault, setMakeDefault] = useState(false);
+    const [confirm, setConfirm] = useState(false);
+    const [error, setError] = useState("");
+    const choices = [VRECommutes.choices(VRECore, a, b), VRECommutes.choices(VRECore, b, a)];
+    const served = choices.some(c => c.length);
+    const changed = original && (a !== original.a || b !== original.b);
+    const update = (i, key, value) => {
+      setConfirm(false);
+      setLegs(old => old.map((p, j) => i === j ? { ...p, [key]: value } : p));
+    };
+    const station = (label, code, set) => html`
+      <label className="fld"><span>${label}</span>
+        <select value=${code} onChange=${e => { set(e.target.value); setConfirm(false); }}>
           ${ALL_CODES.map(c => html`<option key=${c} value=${c}>${STATIONS[c].name}</option>`)}
         </select>
       </label>`;
-    return html`
-      <div style=${{ padding: "12px 16px 16px" }}>
-        <div className="row" style=${{ gap: 10, alignItems: "flex-end" }}>
-          ${sel(a, setA, "Home station")} ${sel(b, setB, "Destination")}
-        </div>
-        <div className="meta" style=${{ marginTop: 8, fontSize: 11.5, color: "var(--muted-2)" }}>
-          Saved as a round trip: mornings show trains toward your destination,
-          afternoons the ride home. The flip button switches anytime.</div>
-        ${!served && a !== b && html`
-          <div className="meta" style=${{ marginTop: 8, color: "var(--amber)" }}>
-            No direct trains connect these stations.</div>`}
-        <div className="row" style=${{ marginTop: 12, gap: 8 }}>
-          <button className="btn" style=${{ flex: 1 }} disabled=${a === b || !served}
-            onClick=${() => onSave({ a, b })}>Save my commute</button>
-          ${onCancel && html`<button className="btn ghost" onClick=${onCancel}>Cancel</button>`}
-        </div>
-      </div>`;
+    const valid = (p, i) => !choices[i].length || (p.days.length && p.name.trim() &&
+      ["travelMinutes", "platformMinutes", "bufferMinutes"].every(k =>
+        Number.isInteger(p[k]) && p[k] >= 0 && p[k] <= (k === "travelMinutes" ? 180 : 60)));
+    const commit = (remove, openAlerts = false) => {
+      if (!remove && !legs.every(valid)) {
+        setError("Check the names, minutes and commuting days under Optional settings."); return;
+      }
+      const next = list.slice();
+      const entry = { a, b, out: legs[0], back: legs[1] };
+      if (remove) next.splice(index, 1);
+      else {
+        next[index] = entry;
+        if (makeDefault) next.unshift(...next.splice(index, 1));
+      }
+      const record = VRECommutes.saveJourneys(next, VRECore);
+      if (!record || !onSave(record, original, remove || changed, openAlerts))
+        setError("Could not save this commute. Check device storage and the 32-direction limit.");
+    };
+    const picker = (p, i) => {
+      const selected = choices[i].filter(t => p.preferredTrains.includes(t.num));
+      return choices[i].length > 0 && html`
+        <details className="leg-picker">
+          <summary>${i ? "Return" : "Outbound"}<span>${selected.map(t => t.num).join(", ") || "Any train"}</span></summary>
+          <div className="choices">
+            ${choices[i].map(t => {
+              const on = p.preferredTrains.includes(t.num);
+              const hour = Math.floor(t.departureMinutes / 60);
+              return html`<button key=${t.num} type="button" aria-pressed=${on}
+                onClick=${() => update(i, "preferredTrains", on
+                  ? p.preferredTrains.filter(n => n !== t.num) : [...p.preferredTrains, t.num])}>
+                ${on ? "✓ " : ""}${t.num} · ${hour % 12 || 12}:${String(t.departureMinutes % 60).padStart(2,"0")} ${hour < 12 ? "AM" : "PM"}
+              </button>`;
+            })}
+          </div>
+        </details>`;
+    };
+    const options = (p, i) => {
+      const number = (key, label, max) => html`
+        <label className="fld"><span>${label}</span>
+          <input type="number" inputMode="numeric" min="0" max=${max} value=${p[key]}
+            onChange=${e => update(i, key, e.target.value === "" ? "" : Number(e.target.value))} />
+        </label>`;
+      return choices[i].length > 0 && html`
+        <fieldset><legend>${i ? "Return" : "Outbound"}</legend>
+          <label className="fld"><span>Routine name</span>
+            <input maxLength="48" value=${p.name} onChange=${e => update(i, "name", e.target.value)} />
+          </label>
+          <label className="fld"><span>Getting to the station</span>
+            <select value=${p.mode} onChange=${e => update(i, "mode", e.target.value)}>
+              <option value="drive">Drive</option><option value="walk">Walk</option><option value="other">Other</option>
+            </select>
+          </label>
+          <div className="row">${number("travelMinutes","Travel (min)",180)}
+            ${number("platformMinutes","Platform (min)",60)}${number("bufferMinutes","Buffer (min)",60)}</div>
+          <div className="choices" role="group" aria-label="Commuting days">
+            ${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map((day, n) => html`
+              <button type="button" key=${n} aria-pressed=${p.days.includes(n)}
+                onClick=${() => update(i, "days", p.days.includes(n) ? p.days.filter(d => d !== n) : [...p.days,n])}>${day}</button>`)}
+          </div>
+        </fieldset>`;
+    };
+    return html`<div className="journey">
+      <div className="row">${station("Home station", a, setA)}${station("Destination", b, setB)}</div>
+      ${!served && html`<div role="alert">Choose two stations with direct service.</div>`}
+      ${changed && served && html`<div className="meta">Only preferred trains serving these stations will be kept.</div>`}
+      ${served && html`<div>
+        <strong>Preferred trains</strong>
+        <p className="meta">Your next preferred train appears first. All trains stay available.</p>
+        ${legs.map(picker)}
+        <details><summary>Optional settings</summary>
+          ${legs.map(options)}
+          <p className="meta">Check-ins use your preferred trains and travel time. No alerts are enabled here.</p>
+          <button className="btn outline" type="button" onClick=${() => commit(false, true)}>Save & edit check-in timing</button>
+        </details>
+      </div>`}
+      ${index > 0 && html`<label className="row" style=${{ minHeight:44 }}>Use as default timetable
+        <input type="checkbox" checked=${makeDefault} onChange=${e => setMakeDefault(e.target.checked)} /></label>`}
+      ${error && html`<div role="alert">${error}</div>`}
+      <button type="button" className="btn" disabled=${!served} onClick=${() => commit(false)}>Save commute</button>
+      ${!original && list.length > 0 && html`<button className="btn ghost" onClick=${onCancel}>Cancel</button>`}
+      ${original && (confirm ? html`<div role="group" aria-label="Clear commute">
+        <p>Clear ${STATIONS[original.a].name} ↔ ${STATIONS[original.b].name} and its settings for both directions? Ride history stays.</p>
+        <button className="btn outline" onClick=${() => commit(true)}>Confirm clear</button>
+        <button className="btn ghost" onClick=${() => setConfirm(false)}>Cancel</button>
+      </div>` : html`<button className="btn ghost clear-route" onClick=${() => setConfirm(true)}>Clear commute</button>`)}
+    </div>`;
   }
 
-  /* Offline commute routines: editable preferences only, no notification or monitoring side effects. */
-  function CommuteProfiles({ record, legacyRoute, onSave }) {
-    const h = React.createElement;
-    const [draft, setDraft] = useState(null);
-    const [error, setError] = useState("");
-    const [confirmRemove, setConfirmRemove] = useState(false);
-    const names = VRECore.STATIONS;
-    const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    const stationOptions = Object.entries(names).map(([code, station]) =>
-      h("option", { key: code, value: code }, station.name));
-    const change = (key, value) => setDraft(old => ({ ...old, [key]: value }));
-    const modifyRoute = (key, value) => setDraft(old => ({
-      ...old, [key]: value, preferredTrains: []
-    }));
-    const begin = profile => {
-      setDraft(profile ? { ...profile, preferredTrains: [...profile.preferredTrains], days: [...profile.days] }
-        : VRECommutes.blank(legacyRoute && legacyRoute.a, legacyRoute && legacyRoute.b));
-      setConfirmRemove(false);
-      setError("");
-    };
-    const save = () => {
-      if (!draft.name.trim()) { setError("Give this commute a name."); return; }
-      if (!draft.days.length) { setError("Select at least one weekday."); return; }
-      if (!VRECommutes.choices(VRECore, draft.from, draft.to).length) {
-        setError("Choose stations served by a direct train."); return;
-      }
-      const updated = VRECommutes.upsert(record, draft, VRECore);
-      if (!updated || !onSave(updated)) { setError("Could not save commute preferences on this device."); return; }
-      setDraft(null);
-      setError("");
-    };
-    const remove = () => {
-      if (!confirmRemove) { setConfirmRemove(true); return; }
-      if (!onSave(VRECommutes.remove(record, draft.id, VRECore))) {
-        setError("Could not remove this commute."); return;
-      }
-      setDraft(null);
-      setConfirmRemove(false);
-    };
-    const field = (label, child) => h("label", { className: "fld" }, h("span", null, label), child);
-    const numeric = (key, label, max) => field(label, h("input", {
-      type: "number", min: 0, max, step: 1, value: draft[key],
-      onChange: e => change(key, e.target.value === "" ? -1 : Number(e.target.value))
-    }));
-    const selectStation = (key, label) => field(label, h("select", {
-      value: draft[key], onChange: e => modifyRoute(key, e.target.value)
-    }, stationOptions));
-    const timeLabel = minutes => {
-      const hour = Math.floor(minutes / 60), minute = minutes % 60;
-      return String(hour % 12 || 12) + ":" + String(minute).padStart(2, "0") + (hour < 12 ? " AM" : " PM");
-    };
-    if (record.unsupportedVersion) return h("div", { className: "card", style: { marginTop: 12, padding: 16 } },
-      h("strong", null, "Commute preferences need a newer app version."),
-      h("div", { className: "meta" }, "Existing preferences have been left untouched."));
-    if (!draft) return h("div", { className: "card", style: { marginTop: 12 } },
-      h("div", { className: "card-h" }, "Commute routines"),
-      h("div", { style: { padding: "8px 16px 14px" } },
-        h("div", { className: "meta", style: { marginBottom: 10 } },
-          "Save your usual routes, trains, and travel times. Daily alerts are coming in a later update."),
-        record.profiles.map(p => h("div", { key: p.id, className: "row", style: {
-          borderTop: "1px solid var(--border)", padding: "9px 0", alignItems: "center"
-        } },
-          h("div", { style: { minWidth: 0 } },
-            h("strong", null, p.name),
-            h("div", { className: "meta" }, names[p.from].name + " → " + names[p.to].name),
-            h("div", { className: "meta" }, p.preferredTrains.length
-              ? "Trains " + p.preferredTrains.join(", ") : "Select preferred trains")),
-          h("button", { className: "btn ghost", onClick: () => begin(p),
-            "aria-label": "Edit " + p.name }, "Edit")
-        )),
-        h("button", { className: "btn outline", onClick: () => begin(null),
-          style: { marginTop: 8 } }, "Add commute")
-      ));
-    const trains = VRECommutes.choices(VRECore, draft.from, draft.to);
-    const checkDay = (day, enabled) => change("days",
-      enabled ? [...new Set([...draft.days, day])].sort((a, b) => a - b) : draft.days.filter(d => d !== day));
-    const checkTrain = (num, enabled) => change("preferredTrains", enabled
-      ? [...new Set([...draft.preferredTrains, num])] : draft.preferredTrains.filter(t => t !== num));
-    const selectMode = field("How you get there", h("select", { value: draft.mode, onChange: e => change("mode", e.target.value) },
-      h("option", { value: "walk" }, "Walk"), h("option", { value: "drive" }, "Drive"),
-      h("option", { value: "other" }, "Other")));
-    return h("div", { className: "card", style: { marginTop: 12 } },
-      h("div", { className: "card-h" }, "Edit commute routine"),
-      h("div", { style: { padding: 16, display: "grid", gap: 12 } },
-        field("Name", h("input", { type: "text", maxLength: 48,
-          value: draft.name, onChange: e => change("name", e.target.value) })),
-        h("div", { className: "row", style: { gap: 8 } },
-          selectStation("from", "Board at"), selectStation("to", "Get off at")),
-        h("div", { className: "meta" }, "Preferred trains (select one or more)"),
-        h("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, maxHeight: 170, overflowY: "auto" } },
-          trains.length ? trains.map(t => h("label", { key: t.num, className: "chip",
-            style: { display: "flex", alignItems: "center", gap: 6 } },
-            h("input", { type: "checkbox", checked: draft.preferredTrains.includes(t.num),
-              onChange: e => checkTrain(t.num, e.target.checked) }),
-            t.num + " · " + timeLabel(t.departureMinutes))) :
-            h("span", { className: "stale-note" }, "No direct trains for this route.")),
-        selectMode,
-        h("div", { className: "row", style: { gap: 8 } },
-          numeric("travelMinutes", "Travel (min)", 180),
-          numeric("platformMinutes", "To platform (min)", 60),
-          numeric("bufferMinutes", "Safety (min)", 60)),
-        h("div", { className: "meta" }, "Typical commuting days"),
-        h("div", { style: { display: "flex", flexWrap: "wrap", gap: 9 } },
-          days.map((label, day) => h("label", { key: day, className: "chip",
-            style: { display: "flex", alignItems: "center", gap: 5 } },
-            h("input", { type: "checkbox", checked: draft.days.includes(day),
-              onChange: e => checkDay(day, e.target.checked) }), label))),
-        h("div", { className: "meta" },
-          "Notification choices are in Preferences → Check-ins & Alerts. Leave-by estimates show after you choose a train; background departure alerts aren't active yet."),
-        error ? h("div", { className: "stale-note", role: "alert" }, error) : null,
-        h("div", { className: "row", style: { gap: 8 } },
-          h("button", { className: "btn", onClick: save }, "Save commute"),
-          h("button", { className: "btn outline", onClick: () => { setDraft(null); setError(""); } }, "Cancel")),
-        record.profiles.some(p => p.id === draft.id) ? h("button", {
-          className: "btn ghost", style: { color: "var(--red)", alignSelf: "start" }, onClick: remove
-        }, confirmRemove ? "Confirm remove commute" : "Remove commute") : null
-      ));
+  function CommuteProfiles({ list, record, onSave }) {
+    const [index, setIndex] = useState(0);
+    if (record.unsupportedVersion || record.storageError)
+      return html`<p role="alert">Unable to read your saved commutes. Existing settings are unchanged.</p>`;
+    return html`<div className="card">
+      <div className="card-h">${index > 0 && index === list.length ? "New commute" : "Commute"}</div>
+      ${list.length > 1 && index < list.length && html`
+        <details className="route-switch" key=${"switch-" + index}>
+          <summary>
+            ${STATIONS[list[index].a].name} ↔ ${STATIONS[list[index].b].name}
+            <span>${index === 0 ? "Default timetable" : "Saved commute"} · Switch</span>
+          </summary>
+          ${list.map((r, i) => html`
+            <button className="pref-choice" key=${i} type="button" aria-pressed=${index === i}
+              onClick=${() => setIndex(i)}>
+              <span><strong>${i === index ? "✓ " : ""}${STATIONS[r.a].name} ↔ ${STATIONS[r.b].name}</strong>
+                <small>${[r.out?.name, r.back?.name].filter(Boolean).join(" / ") || "Timetable"}</small>
+              </span>
+            </button>`)}
+        </details>`}
+      <${RouteSetup} key=${index} list=${list} index=${index} onSave=${onSave} onCancel=${() => setIndex(0)} />
+      ${index < list.length && html`<button className="pref-choice" onClick=${() => setIndex(list.length)}>
+        <strong>Add another commute</strong><span aria-hidden="true">+</span>
+      </button>`}
+    </div>`;
   }
 
   /* Read-only leave estimate for an explicitly chosen train; never activates monitoring. */
@@ -2073,7 +2181,7 @@
     if (forecast.state === "needs-travel-time") return html`
       <div className="leave-by-card">
         <strong>Train ${train} · travel time needed</strong>
-        <div className="meta">Set the minutes to reach the platform in Preferences → Advanced Commute.</div>
+        <div className="meta">Set the minutes to reach the platform in Preferences → Commute.</div>
       </div>`;
     if (forecast.state === "no-service" || forecast.state === "invalid-train") return html`
       <div className="leave-by-card"><div className="meta">
@@ -2138,7 +2246,7 @@
     const skipped = todayState?.skippedTrips || {};
     const upcoming = profiles.map(p => {
       const train = planned[p.id];
-      if (!train || skipped[p.id]) return null;
+      if (!train || !p.preferredTrains.includes(String(train)) || skipped[p.id]) return null;
       const travel = overrides[p.id] ?? p.travelMinutes;
       const forecast = VRELeaveBy.calculate({
         ...p, travelMinutes: Number.isInteger(travel) && travel > 0 ? travel : 10
@@ -2201,7 +2309,7 @@
                   <span>Train ${t.num}<small className="today-train-leave">${leave.leaveBy != null ?
                     (leave.state === "departed" ? "Departure passed" : "Leave by " + new Intl.DateTimeFormat("en-US", {
                       timeZone: "America/New_York", hour: "numeric", minute: "2-digit"
-                    }).format(new Date(leave.leaveBy))) : "Set travel time in Advanced Commute"}</small></span>
+                    }).format(new Date(leave.leaveBy))) : "Set travel time in Commute"}</small></span>
                   <span>${timeLabel(t.departureMinutes)} <span aria-hidden="true">›</span></span>
                 </button>`;
               })
@@ -2241,7 +2349,7 @@
               <button className="btn ghost today-skip" onClick=${() => {
                 onAction("skipToday", ""); onSelect(null);
               }}>Not riding today</button>
-              <button className="btn ghost" onClick=${() => onSelect(null)}>Done</button>
+              <button className="glyph" aria-label="Close planner" onClick=${() => onSelect(null)}><${XIcon} /></button>
             </div>`}
         </div>
       </div>`;
@@ -2371,7 +2479,7 @@
   }
 
   /* Keep routine configuration out of the timetable: simple route first, then optional preferences. */
-  function PreferencesPanel({ section, onSection, route, commutes, onSaveRoute, onSaveCommutes, alertPrefs, onSaveAlerts, osAllowed, theme, onThemeChange }) {
+  function PreferencesPanel({ section, onSection, list, commutes, onSaveCommutes, alertPrefs, onSaveAlerts, osAllowed, theme, onThemeChange }) {
     const open = name => onSection(name);
     return html`
       <section className="preferences" aria-label="Preferences">
@@ -2381,12 +2489,7 @@
             <div className="pref-list">
               <button className="pref-choice" type="button" onClick=${() => open("commute")}>
                 <span><strong>Commute</strong>
-                  <small>Home and destination stations · standard timetable</small>
-                </span><span className="pref-arrow" aria-hidden="true">›</span>
-              </button>
-              <button className="pref-choice" type="button" onClick=${() => open("advanced")}>
-                <span><strong>Advanced Commute</strong>
-                  <small>Preferred trains, travel time, safety buffer, and commuting days</small>
+                  <small>${list.length ? STATIONS[list[0].a].name + " ↔ " + STATIONS[list[0].b].name : "Stations, preferred trains and travel time"}</small>
                 </span><span className="pref-arrow" aria-hidden="true">›</span>
               </button>
               <button className="pref-choice" type="button" onClick=${() => open("alerts")}>
@@ -2406,50 +2509,50 @@
             <span aria-hidden="true">‹</span> Preferences
           </button>
           ${section === "commute" ? html`
-            <div className="card">
-              <div className="card-h">Commute</div>
-              <p className="pref-description">
-                Choose your usual stations. The timetable automatically shows your morning direction
-                and the return trip in the afternoon. No alerts are enabled here.
-              </p>
-              <${RouteSetup} initial=${route}
-                onSave=${r => { onSaveRoute(r); onSection(null); }}
-                onCancel=${() => onSection(null)} />
-            </div>`
+            <${CommuteProfiles} record=${commutes} list=${list}
+              onSave=${(next, original, reset, openAlerts) => {
+                if (!onSaveCommutes(next, original, reset)) return false;
+                onSection(openAlerts ? "alerts" : null); return true;
+              }} />`
           : section === "alerts" ? html`
             <${GlobalAlertSettings} settings=${alertPrefs} onSave=${onSaveAlerts}
               osAllowed=${osAllowed} />`
-          : section === "appearance" ? html`
-            <${AppearanceSettings} theme=${theme} onThemeChange=${onThemeChange} />`
-          : html`
-            <div className="card">
-              <div className="card-h">Advanced Commute</div>
-              <p className="pref-description">
-                Choose preferred trains and travel times. Check-in and notification settings
-                are under Check-ins & Alerts. Automatic background departure alerts aren't active yet.
-              </p>
-            </div>
-            <${CommuteProfiles} record=${commutes} legacyRoute=${route} onSave=${onSaveCommutes} />`}
+          : html`<${AppearanceSettings} theme=${theme} onThemeChange=${onThemeChange} />`}
         `}
       </section>`;
   }
 
-  function CommuteCard({ from, to, now, liveByTrip, onFlip, onPlanTrain,
-      planned, replacement, nextAdvanced, returning, travelOverride, initialExpanded = false }) {
+  // Use the same freshness and passed-stop rules in the picker and countdown.
+  function trackingRows(from, to, now, liveByTrip) {
+    const fresh = Object.create(null);
+    for (const [trip, train] of Object.entries(liveByTrip || {})) {
+      if (VRECore.rideStatus(train, from, now).fresh) fresh[trip] = train;
+    }
+    return nextDepartures(from, to, now, fresh, 32).filter(row =>
+      !fresh[row.trip] || VRECore.rideStatus(fresh[row.trip], from, now).phase !== "passed");
+  }
+
+  function CommuteCard({ from, to, now, liveByTrip, onFlip, onPlanTrain, onTrack,
+      planned, replacement, nextAdvanced, routine, travelOverride, initialExpanded = false }) {
     const fromStation = planned?.profile.from || replacement?.profile.from || nextAdvanced?.profile.from || from;
     const toStation = planned?.profile.to || replacement?.profile.to || nextAdvanced?.profile.to || to;
-    const candidateProfile = planned?.profile || replacement?.profile || nextAdvanced?.profile || null;
-    const rows = useMemo(() => nextDepartures(fromStation, toStation, now, liveByTrip, 32),
+    const candidateProfile = planned?.profile || replacement?.profile || nextAdvanced?.profile || routine || null;
+    const rows = useMemo(() => trackingRows(fromStation, toStation, now, liveByTrip),
       [fromStation, toStation, Math.floor(now / 15000), liveByTrip]);
     const preferred = candidateProfile?.preferredTrains || [];
-    const planRows = (candidateProfile && preferred.length
-      ? rows.filter(r => preferred.includes(r.num)) : rows)
+    const planRows = VRECommutes.prioritize(rows, planned?.train || nextAdvanced?.train)
       .filter(() => !nextAdvanced || nextAdvanced.today || !!planned).slice(0, 4);
+    const [allTrains, setAllTrains] = useState(false);
+    const departures = nextAdvanced && !nextAdvanced.today && !planned && !replacement ? [] : rows;
+    const preferredTrain = planned?.train || nextAdvanced?.train;
+    const ranked = VRECommutes.prioritize(departures, preferredTrain);
+    const visibleRows = allTrains ? ranked : ranked.slice(0, 3);
     const noDepartures = !planned && !nextAdvanced && rows.length === 0;
     const service = isServiceDay(new Date(now));
-    const [showDetails, setShowDetails] = useState(initialExpanded);
-    const [selectedTrain, setSelectedTrain] = useState(
-      nextAdvanced?.today ? nextAdvanced.train : planned?.train || null);
+    const [expanded, setShowDetails] = useState(initialExpanded);
+    const showDetails = expanded && planRows.length > 0;
+    useEffect(() => { setAllTrains(false); }, [fromStation, toStation]);
+    const [selectedTrain, setSelectedTrain] = useState(planRows[0]?.num || null);
     const [showMarey, setShowMarey] = useState(() => lsGet("vre-live-marey", false));
     const [minutes, setMinutes] = useState(() => {
       const n = travelOverride ?? candidateProfile?.travelMinutes;
@@ -2463,8 +2566,8 @@
       setMinutesDraft(String(normalized));
     }, [candidateProfile?.id, travelOverride, fromStation, toStation]);
     useEffect(() => {
-      setSelectedTrain(nextAdvanced?.today ? nextAdvanced.train : planned?.train || null);
-    }, [candidateProfile?.id, fromStation, toStation, nextAdvanced?.train]);
+      setSelectedTrain(planRows[0]?.num || null);
+    }, [candidateProfile?.id, fromStation, toStation, preferredTrain, planRows[0]?.num]);
     const selectedRow = planRows.find(row => row.num === selectedTrain);
     const enteredMinutes = Number(minutesDraft);
     const minutesValid = /^\d{1,3}$/.test(minutesDraft) &&
@@ -2498,67 +2601,64 @@
       <div className=${"card commute-focus" + (noDepartures ? " no-departures" : "") + (nextAdvanced && !nextAdvanced.today ? " future-commute" : "")}
         aria-label=${planned ? "Upcoming planned commute" : "Next departure"}>
         <div className="commute-focus-content">
-          <div className="commute-focus-label">
-            ${planned ? "YOUR NEXT COMMUTE" : nextAdvanced
-              ? nextAdvanced.profile.name + " · NEXT COMMUTE"
-              : returning ? "RETURN FROM " + STATIONS[fromStation].name
-              : "NEXT TO " + STATIONS[toStation].name}
+          <div className="route-title">
+            <span>${STATIONS[fromStation].name} → ${STATIONS[toStation].name}</span>
+            ${!planned && html`<button type="button" className="glyph" onClick=${onFlip}
+              aria-label="Reverse direction" title="Reverse direction"><${FlipIcon} /></button>`}
           </div>
-          ${planned ? html`
-            <div className="commute-focus-headline" role="status">
-              ${forecast.state === "needs-travel-time" ? "Set travel time"
-                : delayed ? "Leave by " + clock(originalLeaveBy)
+          ${planned && html`
+            <div className="commute-focus-route" role="status">
+              Train ${planned.train} · ${forecast.state === "needs-travel-time" ? "Set travel time"
                 : forecast.state === "leave-now" ? "Leave now"
-                : "Leave by " + clock(forecast.leaveBy)}
+                : "Leave by " + clock(delayed ? originalLeaveBy : forecast.leaveBy)}
             </div>
-            <div className="commute-focus-train">Train ${planned.train} · ${delayed ? "Live estimate " + clock(forecast.predicted) : clock(forecast.scheduled)}</div>
-            <div className="commute-focus-route">${STATIONS[fromStation].name} → ${STATIONS[toStation].name}</div>
             ${forecast.confidence === "delay-unconfirmed" && html`
-              <div className="commute-focus-warning" role="status">
-                Delay estimate can change. Leave-by uses the timetable.
-              </div>`}
-          ` : replacement ? html`
-            <div className="commute-focus-headline">Train ${replacement.missed} has departed</div>
-            <div className="commute-focus-train">Next train ${replacement.train} · ${clock(replacement.dep)}</div>
-            <div className="commute-focus-route">${STATIONS[fromStation].name} → ${STATIONS[toStation].name}</div>
-            <button type="button" className="btn" onClick=${() => onPlanTrain({
+              <div className="commute-focus-warning">Leave-by uses the timetable until the delay is confirmed.</div>`}`}
+          ${replacement && html`
+            <div className="commute-focus-warning">Train ${replacement.missed} has departed.</div>
+            <button type="button" className="btn ghost" onClick=${() => onPlanTrain({
               profile: replacement.profile, from: fromStation, to: toStation,
               train: replacement.train, today: true
-            }, replacement.minutes)}>Switch to this train</button>
-          ` : nextAdvanced ? html`
-            <div className="commute-focus-headline">
-              ${nextAdvanced.today ? clock(nextAdvanced.dep)
-                : futureDate(nextAdvanced.dep) + " · " + clock(nextAdvanced.dep)}
-            </div>
-            <div className="commute-focus-train">Train ${nextAdvanced.train} · Timetable</div>
-            <div className="commute-focus-route">${STATIONS[fromStation].name} → ${STATIONS[toStation].name}</div>
-          ` : rows.length ? html`
-            <div className="commute-focus-headline">${fmtClock(rows[0].dep)}</div>
-            <div className="commute-focus-train">Train ${rows[0].num} · ${fmtWhen(rows[0].dep, now)}</div>
-            <div className="commute-focus-route">${STATIONS[fromStation].name} → ${STATIONS[toStation].name}</div>
-            ${rows[0].live && rows[0].dev >= 120000 && html`
-              <div className="commute-focus-warning">Running +${Math.round(rows[0].dev / 60000)}m late</div>`}
+            }, replacement.minutes)}>Plan train ${replacement.train} · ${clock(replacement.dep)}</button>`}
+          ${showDetails ? null : visibleRows.length ? html`
+            ${visibleRows.map(r => {
+              const estimate = waitingArrival({ dest: fromStation, scheduled: r.dep }, liveByTrip[r.trip], now);
+              const live = estimate.source === "live";
+              const delay = live && r.dev >= 120000 ? " +" + Math.round(r.dev / 60000) + "m" : "";
+              return html`
+                <button type="button" key=${r.trip} className="track-row"
+                  onClick=${() => onTrack(r, fromStation, toStation)}>
+                  <span>
+                    <span className="train-id">Train ${r.num}${planned?.train === r.num ? " · Planned" : preferred.includes(r.num) ? " · Saved" : ""}</span>
+                    <strong>${clock(estimate.eta)}${estimate.minutes != null && estimate.minutes < 90
+                      ? estimate.minutes ? " · in " + estimate.minutes + "m" : " · Due" : ""}</strong>
+                    <span className="train-detail">${live ? "Live" + delay : "Scheduled"} · <span style=${{ whiteSpace: "nowrap" }}>Arrives ${clock(r.arr)}</span></span>
+                  </span>
+                  <span className="track-action">Track</span>
+                </button>`;
+            })}
+          ` : nextAdvanced && !nextAdvanced.today ? html`
+            <div className="commute-focus-label">${!service ? "No service today" : "Next commute"}</div>
+            <div className="commute-focus-train">${futureDate(nextAdvanced.dep)} · ${clock(nextAdvanced.dep)}<div className="meta">Train ${nextAdvanced.train}</div></div>
           ` : html`
             <div className="commute-focus-headline empty">
               ${service ? "No departures remaining today." : "No VRE service today."}
-            </div>
-            <div className="commute-focus-route">${STATIONS[fromStation].name} → ${STATIONS[toStation].name}</div>`}
-          <div className="commute-focus-actions">
-            <button type="button" className="btn ghost commute-options"
-              aria-expanded=${showDetails} aria-controls="inline-commute-blueprint"
-              onClick=${() => setShowDetails(!showDetails)}>
-              Plan train <${Chevron} open=${showDetails} />
-            </button>
-          </div>
+            </div>`}
+          ${(departures.length > 3 || planRows.length > 0) && html`<div className="commute-focus-actions">
+            ${!showDetails && departures.length > 3 && html`
+              <button type="button" className="btn ghost" aria-expanded=${allTrains}
+                onClick=${() => setAllTrains(!allTrains)}>${allTrains ? "Show fewer" : "All trains"}</button>`}
+
+            ${planRows.length > 0 && html`
+              <button type="button" className="btn ghost commute-options"
+                aria-expanded=${showDetails} aria-controls="inline-commute-blueprint"
+                onClick=${() => setShowDetails(!showDetails)}>
+                Leave by <${Chevron} open=${showDetails} />
+              </button>`}
+          </div>`}
           ${showDetails && html`
             <div className="commute-extra" id="inline-commute-blueprint">
-              <div className="commute-extra-actions">
-                ${!planned && html`<button type="button" className="btn ghost" onClick=${onFlip}>
-                  Swap direction
-                </button>`}
-              </div>
-              ${planRows.length > 0 ? html`
-                <div className="commute-extra-label">Choose a departure</div>
+                <div className="commute-extra-label">Choose a departure for your leave-by time</div>
                 ${planRows.map(r => html`
                   <button key=${r.trip} className=${"srow plan-choice" + (selectedTrain === r.num ? " chosen" : "")}
                     aria-pressed=${selectedTrain === r.num} aria-label=${`Select train ${r.num} to plan`}
@@ -2571,12 +2671,6 @@
                     <span className="right"><span className="badge">${fmtWhen(r.dep, now)}</span></span>
                     <${Chevron} />
                   </button>`)}
-              ` : nextAdvanced && !nextAdvanced.today ? html`
-                <div className="meta commute-plan-note">
-                  Next saved departure: ${futureDate(nextAdvanced.dep)} at ${clock(nextAdvanced.dep)}.
-                  Confirm that train on its service day.
-                </div>`
-              : html`<div className="meta commute-plan-note">No future departures remain today on this route.</div>`}
               <div className="commute-plan-travel" role="group"
                 aria-labelledby="commute-plan-travel-label">
                 <label id="commute-plan-travel-label" className="commute-plan-travel-label"
@@ -2729,7 +2823,7 @@
             ${rides.length} ride${rides.length === 1 ? "" : "s"} ended by you · arrival punctuality not measured
           </div>
           <div style=${{ marginTop: 12 }}>
-            <button className="btn outline" onClick=${onDismiss}>Done</button>
+            <button className="glyph" aria-label="Dismiss ride summary" onClick=${onDismiss}><${XIcon} /></button>
           </div>
         </div>
       </div>`;
@@ -2946,38 +3040,37 @@
     </div>`;
   }
 
-  // B: Branch Atlas. Its compact geometry deliberately discards geographic
-  // distance while retaining real station topology, train identity and status.
-  const ATLAS_MAJOR = new Set(["01","03","04","05","06","09","0C","SP","0D","0F","12"]);
+  // Equal stop spacing. The central lanes are reserved for train numbers.
   function atlasY(y, line = "F") {
-    // Schematic spacing, not geographical distance: each station keeps
-    // enough vertical room for legible labels on a compact phone.
     const codes = line === "M" ? LINE_M : LINE_F;
-    if (y <= STATIONS[codes[0]].y) return 25;
-    for (let i=1;i<codes.length;i++) {
+    if (y <= STATIONS[codes[0]].y) return 26;
+    for (let i=1; i<codes.length; i++) {
       const a=STATIONS[codes[i-1]].y, b=STATIONS[codes[i]].y;
-      if (y <= b) return 25 + ((i-1) + Math.max(0,Math.min(1,(y-a)/(b-a))))*25;
+      if (y <= b) return 26 + (i-1 + (y-a)/(b-a))*38;
     }
-    return 25 + (codes.length-1)*25;
+    return 26 + (codes.length-1)*38;
   }
-  function atlasPath(codes,line) {
-    return codes.map((c,i) => `${i ? "L" : "M"}${STATIONS[c].x},${atlasY(STATIONS[c].y,line)}`).join(" ");
+  function atlasX(y, line) {
+    const side = line === "M" ? -1 : 1;
+    return 180 + side * (3 + 57 * Math.min(1, Math.max(0,(y-140)/38)));
   }
   function atlasTrainMarkers(items) {
     const groups = { F: [], M: [] };
     for (const train of items) {
-      if (groups[train.line]) groups[train.line].push(train);
+      if (groups[train.line] && Number.isFinite(train.y)) groups[train.line].push(train);
     }
     return Object.values(groups).flatMap(group => {
       group.sort((a,b) => a.y-b.y);
-      let last = -30;
-      const markers = group.map(t => {
-        const y = Math.max(30, atlasY(t.y,t.line), last + 31);
-        last = y;
-        return { ...t, markerX: t.line === "M" ? 40 : 350, markerY: y };
+      const step = Math.min(46, 456 / Math.max(1, group.length-1));
+      let last = 26 - step;
+      return group.map((t,i) => {
+        const y = atlasY(t.y, t.line);
+        // Keep badges clear of the fork at Alexandria.
+        const target = y > 140 && y < 190 ? 190 : y;
+        last = Math.min(482 - (group.length-i-1)*step, Math.max(last+step, target));
+        const markerX = last < 160 ? (t.line === "M" ? 48 : 108) : (t.line === "M" ? 154 : 206);
+        return { ...t, markerX, markerY: last, anchorX: atlasX(y, t.line), anchorY: y };
       });
-      const overflow = Math.max(0, last - 325);
-      return markers.map(t => ({...t, markerY:Math.max(24,t.markerY-overflow)}));
     });
   }
   function BranchAtlas({ trains, ghosts, selected, myTripId, ride, activeTrain, now, onPick, onViewStation }) {
@@ -2986,37 +3079,55 @@
     const markers = atlasTrainMarkers([...all.values()]);
     const focusedLine = all.get(selected || myTripId)?.line;
     const [stationCode, setStationCode] = useState(null);
-    const toggleStation = code => setStationCode(current => current === code ? null : code);
+    const choose = code => {
+      if (stationCode === code && onViewStation) onViewStation(code);
+      else setStationCode(code);
+    };
     return html`<div className="branch-atlas">
-      <svg className="atlas-svg" viewBox="0 0 390 350" role="group"
-        aria-label="Compact VRE system atlas showing Fredericksburg and Manassas lines and selectable train positions">
-        <path d=${atlasPath(LINE_F,"F")} fill="none" stroke=${LINE_COLOR.F}
-          strokeWidth=${focusedLine === "F" ? 6 : 4.5} strokeLinecap="round" strokeLinejoin="round"
-          opacity=${focusedLine && focusedLine !== "F" ? .28 : .9}/>
-        <path d=${atlasPath(LINE_M,"M")} fill="none" stroke=${LINE_COLOR.M}
-          strokeWidth=${focusedLine === "M" ? 6 : 4.5} strokeLinecap="round" strokeLinejoin="round"
-          opacity=${focusedLine && focusedLine !== "M" ? .28 : .9}/>
+      <svg className="atlas-svg" viewBox="0 0 360 508" role="group" aria-label="VRE stations and trains">
+        ${["M","F"].map(line => html`
+          <path key=${line} d=${line === "M" ? "M177 26V140L120 178V368" : "M183 26V140L240 178V482"}
+            fill="none" stroke=${LINE_COLOR[line]} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"
+            opacity=${focusedLine && focusedLine !== line ? .42 : 1}/>`)}
+        ${markers.map(t => html`
+          <path key=${t.tripId} d=${`M${t.anchorX},${t.anchorY} L${t.markerX},${t.markerY}`}
+            stroke=${LINE_COLOR[t.line]} strokeWidth="1.8" fill="none" opacity=".72"/>`)}
         ${Object.entries(STATIONS).map(([code,station]) => {
-          const major = ATLAS_MAJOR.has(code) || code === ride?.dest;
-          const side = LINE_M.indexOf(code) > 3 ? -1 : 1;
-          const y = atlasY(station.y, side < 0 ? "M" : "F");
+          const trunk = LINE_F.includes(code) && LINE_M.includes(code);
+          const line = !trunk && LINE_M.includes(code) ? "M" : "F";
+          const left = line === "M";
+          const y = atlasY(station.y, line);
+          const x = trunk ? 180 : atlasX(y,line);
+          const active = stationCode === code;
+          const color = trunk ? "var(--fg)" : LINE_COLOR[line];
+          const lines = active && !trunk && station.name.length > 10 && !station.name.includes("/")
+            ? station.name.split(" ") : station.name.split(" / ");
+          const labelX = left ? x-14 : x+14;
+          const width = trunk ? 156 : 108;
+          const start = left ? 4 : x+8;
+          const major = trunk || code === ride?.dest || code === "SP" || code === "12";
           return html`<g key=${code} className="atlas-station" role="button" tabIndex="0"
-            aria-label=${station.name} aria-pressed=${stationCode === code}
-            onClick=${() => toggleStation(code)}
-            onKeyDown=${event => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                toggleStation(code);
-              }
+            aria-label=${active ? "View departures at " + station.name : station.name} aria-pressed=${active}
+            onClick=${() => choose(code)}
+            onKeyDown=${e => {
+              if (e.key === "Escape") setStationCode(null);
+              if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(code); }
             }}>
-            <rect x=${station.x - 24} y=${y - 12} width="48" height="24" fill="transparent"/>
-            <circle className="atlas-station-dot" cx=${station.x} cy=${y} r=${major ? 5.2 : 3.1}
-              fill="var(--map-ink)" stroke=${side < 0 ? LINE_COLOR.M : LINE_COLOR.F}
-              strokeWidth="2"/>
-            ${major && html`<text x=${station.x + side * 12} y=${y+4}
-              textAnchor=${side<0?"end":"start"}
-              className=${"atlas-label" + (code===ride?.dest?" destination":"")}>
-              ${station.name}</text>`}
+            <rect x=${left ? 0 : x-13} y=${y-19} width=${left ? x+13 : 373-x} height="38" fill="transparent"/>
+            ${active && html`<circle cx=${x} cy=${y} r="14" fill=${color} opacity=".18"/>`}
+            <circle className="atlas-station-dot" cx=${x} cy=${y} r=${active ? 8 : major ? 6.5 : 5}
+              fill=${active ? color : "var(--map-ink)"} stroke=${color} strokeWidth=${active ? 3 : 2.8}/>
+            ${active && html`
+              <rect x=${start} y=${y-18} width=${width} height="36" rx="9" fill="var(--action-bg)"/>
+              <path d=${`M${start+width-13} ${y-5}l5 5-5 5`} stroke="var(--action-fg)" strokeWidth="2" fill="none"/>`}
+            ${lines.map((name,i) => {
+              const limit = width - (active ? 26 : 8);
+              const long = name.length * (active ? 8.7 : 8) > limit;
+              return html`<text key=${i} x=${active ? start+6 : labelX} y=${y+5+(lines.length>1 ? i*15-7.5 : 0)}
+                textAnchor=${!active && left ? "end" : "start"}
+                textLength=${long ? limit : undefined} lengthAdjust="spacingAndGlyphs"
+                className=${"atlas-label" + (active ? " selected" : code===ride?.dest ? " destination" : "")}>${name}</text>`;
+            })}
           </g>`;
         })}
         ${markers.map(t => {
@@ -3030,23 +3141,15 @@
             aria-label=${`Train ${t.num}, ${estimated ? "position unconfirmed" : "reported position"}. Select train.`}
             onClick=${()=>onPick(t.tripId)}
             onKeyDown=${e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();onPick(t.tripId);} }}>
-            <path d=${`M${t.x},${atlasY(t.y,t.line)} L${t.markerX},${t.markerY}`}
-              stroke=${color} strokeWidth="1.4" fill="none" opacity=".40"/>
             <circle cx=${t.markerX} cy=${t.markerY} r="22" fill="transparent"/>
-            <circle className="atlas-halo" cx=${t.markerX} cy=${t.markerY} r="16"
-              fill="var(--map-ink)" stroke=${selectedTrain?"var(--map-highlight)":color}
+            <circle className="atlas-halo" cx=${t.markerX} cy=${t.markerY} r="19"
+              fill=${estimated ? "var(--map-ink)" : color} stroke=${selectedTrain?"var(--map-highlight)":color}
               strokeWidth=${selectedTrain?3:2} strokeDasharray=${estimated?"3 3":null}/>
             <text x=${t.markerX} y=${t.markerY+4} textAnchor="middle"
-              className="atlas-train-num" fill=${color}>${t.num}</text>
+              className="atlas-train-num" fill=${estimated ? color : "var(--map-ink)"}>${t.num}</text>
           </g>`;
         })}
       </svg>
-      <div className="atlas-station-name">
-        <span role="status">${stationCode ? STATIONS[stationCode].name : "Tap a station dot to see its name"}</span>
-        ${stationCode && onViewStation && html`<button type="button" className="btn ghost"
-          onClick=${() => onViewStation(stationCode)}>View departures</button>`}
-      </div>
-      <div className="atlas-caption">Schematic view · Distances not to scale</div>
     </div>`;
   }
 
@@ -3064,7 +3167,7 @@
     const nextTime = !nextStop ? "" : nextState.phase === "atStop" ? "Stopped here" : nextState.phase === "uncertain" ? "Time unconfirmed" : nextState.left < -90000 ? "Time unconfirmed" : nextState.left <= 70000 ? "Due" : `${Math.ceil(nextState.left/60000)} min`;
     const nextLabel = nextState && nextState.phase === "atStop" ? "At" : fresh ? "Next stop" : "Scheduled next";
     const focused = !!activeTrain && !overview;
-    return html`<div className="journey" style=${activeTrain ? { "--accent": LINE_COLOR[activeTrain.line] } : null}>
+    return html`<div className="map-journey" style=${activeTrain ? { "--accent": LINE_COLOR[activeTrain.line] } : null}>
       ${activeTrain && html`<div className="journey-head">
         <div className="journey-title">
           <svg className="journey-icon" viewBox="0 0 38 46" fill="none" aria-hidden="true">
@@ -3113,11 +3216,11 @@
     const service = isServiceDay(new Date(now));
     const shown = rows.filter(r => r.dir === dir && (lineF === "all" || r.line === lineF));
 
-    // live-first: running trains pinned on top, then the now line, then upcoming;
+    // Only fresh observations are pinned above the time line.
     // finished trains collapse into a stub at the bottom
-    const running = shown.filter(r => r.status === "live" || r.status === "quiet")
+    const running = shown.filter(r => service && r.status === "live")
       .sort((a, b) => a.first - b.first);
-    const upcoming = shown.filter(r => r.status === "soon" || r.status === "none");
+    const upcoming = shown.filter(r => r.status === "soon" || r.status === "none" || r.status === "quiet");
     const earlier = shown.filter(r => r.status === "done");
 
     const statusChip = r => {
@@ -3132,8 +3235,7 @@
         <//>`;
       }
       if (r.status === "soon") return html`<span className="badge">${fmtWhen(r.first, now)}</span>`;
-      if (r.status === "quiet") return html`<span className="badge dim">no signal</span>`;
-      if (r.status === "none") return html`<span className="badge dim">${fmtClock(r.first)}</span>`;
+      if (r.status === "quiet") return html`<span className="badge dim">Scheduled</span>`;
       return html`<span className="badge dim">done</span>`;
     };
 
@@ -3144,8 +3246,9 @@
       return html`
         <${React.Fragment} key=${r.trip}>
           <button className=${"srow" + (r.status === "done" ? " done" : "")}
-            onClick=${() => onPickLive(r.trip)}
-            aria-label=${`Choose train ${r.num}`}>
+            onClick=${() => service ? onPickLive(r.trip) : setOpen(isOpen ? null : r.trip)}
+            aria-expanded=${service ? undefined : isOpen}
+            aria-label=${service ? `Choose train ${r.num}` : `Weekday stops for train ${r.num}`}>
             <span className="numchip" style=${{ background: LINE_COLOR[r.line] }}>${r.num}</span>
             <span className="mid">
               <span className="l1">${origin} <span style=${{ color: "var(--muted-2)" }}>to</span> ${r.head}</span>
@@ -3153,8 +3256,8 @@
                 ? `next ${STATIONS[r.live.nextStop].name}`
                 : `${fmtClock(r.first)} → ${fmtClock(r.last)}`}</span>
             </span>
-            <span className="right">${statusChip(r)}</span>
-            <${Chevron} />
+            ${service && html`<span className="right">${statusChip(r)}</span>`}
+            <${Chevron} open=${isOpen} />
           </button>
           ${isOpen && r.status !== "live" && html`
             <div className="sexp">
@@ -3183,7 +3286,7 @@
             style=${lineF === "M" ? { background: LINE_COLOR.M, borderColor: LINE_COLOR.M, color: "var(--map-ink)" } : { color: "var(--line-M)" }}
             onClick=${() => setLineF("M")}>MSS</button>
         </div>
-        ${!service && html`<div className="banner">No VRE service today (weekday-only schedule shown).</div>`}
+
         <div className="sched">
           ${running.length > 0 && html`
             <${React.Fragment} key="running">
@@ -3336,24 +3439,27 @@
       arrival.phase === "due" ? "Due now" :
       arrival.phase === "passed" ? "Train passed" :
       arrival.phase === "overdue" ? "Awaiting update" : "ETA unavailable";
-    const confidence = arrival.source === "live" ? "Live arrival estimate" :
+    const confidence = waiting.destination
+      ? arrival.source === "live" ? "Live departure estimate" : "Scheduled · Live departure unconfirmed"
+      : arrival.source === "live" ? "Live arrival estimate" :
       arrival.source === "schedule" ? "Timetable estimate · live arrival unconfirmed" :
       "No scheduled or live arrival time available";
     return html`
       <div className="card waiting-card" role="region" aria-label="Boarding station arrival">
-        <div className="card-h">Waiting at ${station} · Train ${waiting.num}</div>
+        <div className="card-h"><span>Train ${waiting.num} · ${station}${waiting.destination && " → " + STATIONS[waiting.destination].name}</span>${lockButton}</div>
         <div className="waiting-body">
-          <div className="waiting-countdown" role="timer" aria-label=${"Estimated train arrival: " + number}>${number}</div>
-          <div className="meta">Train ${waiting.num} ${arrival.eta != null
-            ? "expected at " + fmtClock(arrival.eta) : "arrival not available"}</div>
+          <div className="waiting-countdown" role="timer" aria-label=${(waiting.destination ? "Departure in " : "Estimated train arrival: ") + number}>${number}</div>
+          <div className="meta">${waiting.destination ? "Departs " + station : "Train " + waiting.num} ${arrival.eta != null
+            ? "at " + fmtClock(arrival.eta) : "arrival not available"}</div>
           <div className=${"meta waiting-source" + (arrival.source !== "live" ? " waiting-unconfirmed" : "")}>
             ${confidence}
           </div>
           <div className="waiting-actions">
-            <button className="btn" onClick=${onBoard}>I've boarded · choose destination</button>
-            <button className="btn outline" onClick=${onStop}>Stop waiting</button>
+            <button className="btn" onClick=${onBoard}>${waiting.destination ? "I’m on this train" : "I've boarded · choose destination"}</button>
+            <button className="glyph" onClick=${onStop} aria-label=${waiting.destination ? "Back to trains" : "Stop waiting"}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+            </button>
           </div>
-          ${lockButton}
           ${lockError}
         </div>
       </div>`;
@@ -3507,20 +3613,18 @@ return html`
               role="region" aria-label="Ride alert options" ref=${popupRef}
               style=${{ left: popupAnchor.left, top: popupAnchor.top }}>
               <div className="ride-alert-title">Ride alerts</div>
-              <div className="ride-alert-intro">Choose what happens while following this train.</div>
+
               <button type="button" className="ride-alert-option"
                 aria-pressed=${notify}
                 onClick=${() => { onNotify(); setSnackbar("Updating arrival alerts…"); }}>
                 <span><strong>Arrival alerts</strong><small>Notify before your stop</small></span>
-                <span className=${"ride-alert-state" + (notify ? " on" : "")}>
-                  ${notify ? "On" : "Off"}</span>
+                <${ToggleMark} on=${notify} />
               </button>
               ${canWake && html`
                 <button type="button" className="ride-alert-option"
                   aria-pressed=${wake} onClick=${onWake}>
                   <span><strong>Keep screen awake</strong><small>While VRE Live is visible</small></span>
-                  <span className=${"ride-alert-state" + (wake ? " on" : "")}>
-                    ${wake ? "On" : "Off"}</span>
+                  <${ToggleMark} on=${wake} />
                 </button>`}
               ${lockButton && html`
                 <div className="ride-alert-option lock-option">
@@ -3537,11 +3641,11 @@ return html`
             <span className=${"badge line-" + train.line}>${train.lineName}</span>
             <span className=${"badge " + statusClass}>${statusText}</span>
           </div>
-          <div className=${"eta-big" + (seen ? " hero-stale" : "")}>${hero || html`<span><span key=${mins} className="tick">${mins}</span><small>m</small></span>`}</div>
-<div className="eta-sub">
+          <div className=${"eta-big" + (seen ? " hero-stale" : "")}>${hero || html`<span><span key=${mins} className="tick">${mins}</span><small> min</small></span>`}</div>
+          <div className="eta-sub">
             <button type="button" className="ride-stop-button" onClick=${onChange}
               aria-label=${"Change destination stop from " + stop.name} title="Change stop">
-              <span>${scheduledOnly ? "Scheduled at" : arrived ? "Stopped at" : phase === "passed" ? "Your stop was" : "Destination:"}</span>
+              <span>${scheduledOnly ? "Arrives at" : arrived ? "Stopped at" : phase === "passed" ? "Your stop was" : "Destination:"}</span>
               <span className="ride-stop-target">
                 <strong>${stop.name}</strong><${Chevron} />
               </span>
@@ -3599,8 +3703,8 @@ ${lockError}
         <div className="grab" aria-hidden="true"></div>
         <div className="row">
           <div><div className="tnum">Change train</div>
-            <div className="meta">Select a different train, then choose where to get off.</div></div>
-          <button ref=${closeRef} type="button" className="btn ghost"
+          </div>
+          <button ref=${closeRef} type="button" className="glyph"
             onClick=${onClose} aria-label="Close train picker"><${XIcon} /></button>
         </div>
         <div className="switch-trains-list" role="group" aria-label="Other trains">
@@ -3624,7 +3728,7 @@ ${lockError}
         </div>
         <div className="switch-actions">
           <button className="btn outline" type="button" onClick=${onBrowse}>Full schedule</button>
-          <button className="btn ghost" type="button" onClick=${onClose}>Cancel</button>
+
         </div>
       </div>`;
   }
@@ -3667,7 +3771,7 @@ ${lockError}
             ${train.ghost && html`<div className="stale-note">Timetable only · live position unavailable</div>`}
             ${!train.ghost && staleMin(train, now) && html`<div className="stale-note">Last GPS fix ${staleMin(train, now)}m ago</div>`}
           </div>
-          <button ref=${closeRef} className="btn ghost" onClick=${onClose} aria-label="Close destination picker"><${XIcon} /></button>
+          <button ref=${closeRef} className="glyph" onClick=${onClose} aria-label="Close destination picker"><${XIcon} /></button>
         </div>
         <div className="meta" style=${{ marginTop: 14, color: "var(--fg)", fontWeight: 600 }}>${waiting ? "Where are you waiting?" : boardingNow ? "You've boarded. Where will you get off?" : "Where will you get off?"}</div>
         ${boardingNow && html`<div className="meta" style=${{ marginTop: 5 }}>
@@ -3722,8 +3826,11 @@ ${lockError}
       const a = params.get("from"), b = params.get("to");
       return a !== b && ALL_CODES.includes(a) && ALL_CODES.includes(b) ? { a, b } : null;
     }, []);
-    const [route, setRoute] = useState(() => widgetRoute || lsGet(ROUTE_KEY, null));
+
     const [commutes, setCommutes] = useState(() => VRECommutes.load(localStorage, VRECore));
+    const list = useMemo(() => VRECommutes.journeys(commutes, lsGet(ROUTE_KEY, null), VRECore), [commutes]);
+    const [widgetActive, setWidgetActive] = useState(!!widgetRoute);
+    const route = widgetActive ? widgetRoute : list[0];
     const [alertPrefs, setAlertPrefs] = useState(() =>
       VREAlerts.load(localStorage, VRECommutes.load(localStorage, VRECore).profiles));
     const saveAlertPrefs = settings => {
@@ -3757,9 +3864,28 @@ ${lockError}
     const nativeCommute = message => {
       try { window.VreCommutePrefs?.postMessage(JSON.stringify(message)); } catch (_) {}
     };
-    const saveCommutes = next => {
+    const saveCommutes = (next, original, reset) => {
       if (!VRECommutes.save(localStorage, next, VRECore)) return false;
       setCommutes(next);
+      setWidgetActive(false);
+      setFlipDir(null);
+      setPlanProfile(null);
+      // The new record is authoritative even if removing an old key fails.
+      try { localStorage.removeItem(ROUTE_KEY); } catch (_) {}
+      if (reset && original) {
+        const ids = [original.out?.id, original.back?.id].filter(Boolean);
+        const values = { ...todayTravel };
+        for (const id of ids) delete values[id];
+        const overrides = { date: todayKey, values };
+        lsSet("vre-leave-day-overrides-v1", overrides);
+        setTravelOverrides(overrides);
+        if (inlinePlan && (inlinePlan.profileId && inlinePlan.profileId !== "inline-basic"
+            ? ids.includes(inlinePlan.profileId) : (inlinePlan.from === original.a && inlinePlan.to === original.b) ||
+            (inlinePlan.from === original.b && inlinePlan.to === original.a))) {
+          lsSet("vre-live-inline-plan-v1", null);
+          setInlinePlan(null);
+        }
+      }
       nativeCommute({ type: "sync", version: 1, profiles: next.profiles,
         alerts: alertPrefs, prompt: false });
       return true;
@@ -3784,7 +3910,7 @@ ${lockError}
       const requested = window.location.pathname === "/__vre_android__/app/index.html"
         ? new URLSearchParams(window.location.search).get("board") : null;
       return ALL_CODES.includes(requested) ? requested
-        : lsGet("vre-live-board", null) || (lsGet(ROUTE_KEY, null) || {}).a || "01";
+        : lsGet("vre-live-board", null) || route?.a || "01";
     });
     const [summary, setSummary] = useState(null);
     const [inlinePlan, setInlinePlan] = useState(() => lsGet("vre-live-inline-plan-v1", null));
@@ -3809,7 +3935,7 @@ ${lockError}
         setData(assembled);
         setFetchedAt(Date.now());
         setError(null);
-        setDevlog(recordDev(assembled.trains, assembled.feedTs || Date.now()));
+        setDevlog(recordDev(VRECore.currentReports(assembled.trains, Date.now()), assembled.feedTs || Date.now()));
       } catch (e) {
         setError("Couldn't reach the VRE feeds. Retrying at the next cycle.");
       }
@@ -3822,7 +3948,8 @@ ${lockError}
     const [waitingFor, setWaitingFor] = useState(() => lsGet("vre-waiting-train", null));
     useEffect(() => { lsSet("vre-waiting-train", waitingFor); }, [waitingFor]);
     useEffect(() => {
-      if (waitingFor && now - waitingFor.started >= 4 * 3600000) setWaitingFor(null);
+      if (waitingFor && (VRECore.serviceDateKey(waitingFor.started) !== VRECore.serviceDateKey(now) ||
+        now - Math.max(waitingFor.started, waitingFor.scheduled || 0) >= 4 * 3600000)) setWaitingFor(null);
     }, [waitingFor, now]);
     useEffect(() => {
       // Reconcile against the actual wall clock, not the previous render's
@@ -3833,7 +3960,8 @@ ${lockError}
       }
     }, [myTrip, now]);
     const activeRide = isCurrentRide(myTrip, now) ||
-      !!(waitingFor && now - waitingFor.started < 4 * 3600000 &&
+      !!(waitingFor && now - Math.max(waitingFor.started, waitingFor.scheduled || 0) < 4 * 3600000 &&
+        (!waitingFor.destination || waitingFor.scheduled - now <= 90 * 60000) &&
         VRECore.serviceDateKey(waitingFor.started) === VRECore.serviceDateKey(now));
     const historySeeded = useRef(false);
     useEffect(() => {
@@ -3860,7 +3988,10 @@ ${lockError}
     }, [myTrip]);
     useEffect(() => { lsSet("vre-live-board", boardSta); }, [boardSta]);
 
-    const trains = data ? data.trains : [];
+    // A successful refresh may still contain yesterday's train positions.
+    const serviceToday = isServiceDay(new Date(now));
+    const trains = useMemo(() => VRECore.currentReports(data?.trains || [], now),
+      [data, Math.floor(now / 10000), serviceToday]);
     const liveByTrip = useMemo(() => VRECore.liveTrainIndex(trains), [trains]);
     const schedRows = useMemo(() => scheduleRows(now, liveByTrip), [Math.floor(now / 30000), liveByTrip]);
     // ghost trains: in their service window but not reporting -> scheduled position
@@ -3875,14 +4006,17 @@ ${lockError}
           ghost: true, stops: schedStopsMs(r, now), headsign: r.head, ...p,
         };
       }).filter(Boolean), [schedRows]);
-    const selectedRow = schedRows.find(t => t.trip === selected);
-    const selTrain = liveByTrip[selected] || ghostTrains.find(t => t.tripId === selected)
+    const resolveTrain = trip => {
+      const selectedRow = schedRows.find(t => t.trip === trip);
+      return liveByTrip[trip] || ghostTrains.find(t => t.tripId === trip)
       || (selectedRow ? {
         num: selectedRow.num, tripId: selectedRow.trip, routeId: selectedRow.line === "M" ? "4" : "2",
         line: selectedRow.line, lineName: selectedRow.line === "M" ? "Manassas Line" : "Fredericksburg Line",
         dir: selectedRow.dir, headsign: selectedRow.head, ghost: true, ts: null,
         stops: schedStopsMs(selectedRow, now), ...(schedPositionNow(selectedRow, now) || {}),
       } : null);
+    };
+    const selTrain = selected ? resolveTrain(selected) : null;
     const observedTrain = myTrip ? liveByTrip[myTrip.tripId] || null : null;
     const myTrain = myTrip ? observedTrain || (myTrip.snapshot ? { ...myTrip.snapshot, signalLost: true }
       : ghostTrains.find(t => t.tripId === myTrip.tripId) || null) : null;
@@ -3947,13 +4081,13 @@ ${lockError}
     }, [lockBridge, lockTripKey]);
     const lockLabel = lockState === "on" ? "Hide from lock screen" : "Show on lock screen";
     const lockControl = compact => lockBridge && lockTripKey && html`
-      <button className=${compact ? "icon-btn" + (lockState === "on" ? " on" : "") : "btn ghost"}
+      <button className=${"icon-btn glyph" + (lockState === "on" ? " on" : "")}
         aria-label=${lockLabel} title=${lockLabel} aria-pressed=${lockState === "on"}
         onClick=${() => lockBridge.postMessage(lockState === "on" ? "hide" : "show")}>
-        ${compact ? html`<svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+        ${compact ? html`<${ToggleMark} on=${lockState === "on"} />` : html`<svg width="17" height="17" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2" />
-        </svg>` : lockLabel}
+        </svg>`}
       </button>`;
     const lockError = lockState === "blocked" && html`<div className="meta">Allow notifications in Android settings.</div>`;
     const boardRows = useMemo(() => tab === "board" ? VRECore.stationBoard(boardSta, now, liveByTrip, 8) : [],
@@ -3992,14 +4126,13 @@ ${lockError}
       }
       setSummary(rec); setMyTrip(null); setSelected(null); setPicking(false); setSwitchTrainOpen(false);
     };
-    const startRide = async code => {
+    const startRide = async (code, train = selTrain) => {
       if (rideBusy) return;
-      if (!selTrain || !VRECore.remainingStops(selTrain, Date.now()).some(s => s.code === code)) {
+      if (!train || !VRECore.remainingStops(train, Date.now()).some(s => s.code === code)) {
         setRideStartError("That stop is no longer available for this train. Close and select the train again.");
         return;
       }
       setRideStartError(null);
-      const train = selTrain;
       const same = myTrip && (myTrip.tripId === train.tripId || myTrip.tripId === train.sourceTripId);
       if (same && myTrip.dest === code) { setSelected(null); setPicking(false); return; }
       setRideBusy(true);
@@ -4091,8 +4224,9 @@ ${lockError}
 
     const servicePaused = !activeRide && !automaticServiceWindow(now);
     const age = fetchedAt ? now - fetchedAt : null;
-    const health = !fetchedAt ? "dead" : error || age > REFRESH_MS + 60000 ? "stale" : "live";
-    const nextIn = fetchedAt ? Math.max(0, REFRESH_MS - (now - lastFetch.current)) : 0;
+    const health = !serviceToday || servicePaused ? "paused" : !fetchedAt ? "dead" : error || age > REFRESH_MS + 60000 ? "stale" : "live";
+    const cooldown = Math.max(0, Math.ceil((MIN_FETCH_GAP - (now - lastFetch.current)) / 1000));
+    const refreshLabel = cooldown ? "Refresh available in " + cooldown + " seconds" : "Refresh live data";
 
     const pick = id => { setSelected(id === selected ? null : id); setPicking(false); };
     const toggleNotify = async () => {
@@ -4204,12 +4338,18 @@ ${lockError}
       ? VRECommutes.homeLeg(homeRoute, flipDir, lastCompletedRide, now, VRECore, liveByTrip)
       : null, [homeRoute?.a, homeRoute?.b, flipDir, lastCompletedRide?.t,
         Math.floor(now / 15000), liveByTrip]);
-    const manualRoute = flipDir !== null || !!widgetRoute;
+    const manualRoute = flipDir !== null || widgetActive;
     const nextBasic = homeLeg
       ? nextDepartures(homeLeg.from, homeLeg.to, now, liveByTrip, 1)[0] : null;
-    const featuredAdvanced = !primaryPlan && !manualRoute && nextAdvanced &&
-      (!nextBasic || nextAdvanced.dep <= nextBasic.dep) ? nextAdvanced : null;
-    const activeProfile = primaryPlan?.profile || featuredAdvanced?.profile || null;
+    const directionProfiles = commutes.profiles.filter(p =>
+      p.from === homeLeg?.from && p.to === homeLeg?.to);
+    const preferredToday = nextBasic && directionProfiles.some(p => p.preferredTrains.length)
+      ? VRECommutes.nextScheduled(directionProfiles, commuteDay, now, VRECore, VRELeaveBy, 1) : null;
+    const featuredAdvanced = !primaryPlan && !manualRoute && !replacement
+      ? preferredToday || (nextAdvanced && (!nextBasic || nextAdvanced.dep <= nextBasic.dep) ? nextAdvanced : null)
+      : null;
+    const activeProfile = primaryPlan?.profile || featuredAdvanced?.profile ||
+      directionProfiles[0] || null;
     const planOverride = activeProfile && todayTravel[activeProfile.id] != null
       ? todayTravel[activeProfile.id] : null;
     const confirmInlinePlan = (choice, travelMinutes) => {
@@ -4225,10 +4365,27 @@ ${lockError}
       } else {
         const record = { date: VRECore.serviceDateKey(Date.now()),
           from: choice.from, to: choice.to, train: choice.train, minutes: travelMinutes,
+          profileId: choice.profile?.id || null,
           platformMinutes: choice.profile?.platformMinutes ?? 0,
           bufferMinutes: choice.profile?.bufferMinutes ?? 5 };
         lsSet("vre-live-inline-plan-v1", record);
         setInlinePlan(record);
+      }
+    };
+    const trackDeparture = (row, from, to) => {
+      const scheduled = VRECore.SCHEDULE.trips.find(t => t.trip === row.trip);
+      if (!scheduled) return;
+      setSummary(null);
+      setWaitingFor({ trip: row.trip, num: row.num, dest: from, destination: to,
+        started: Date.now(), scheduled: schedStopsMs(scheduled, now).find(s => s.code === from)?.time });
+    };
+    const boardWaiting = () => {
+      const train = resolveTrain(waitingFor.trip);
+      const code = waitingFor.destination;
+      if (train && code && VRECore.remainingStops(train, Date.now()).some(s => s.code === code)) {
+        startRide(code, train);
+      } else {
+        setSelected(waitingFor.trip); setPicking(true);
       }
     };
     const todayCard = !myTrip && tab !== "preferences" && planProfile !== null &&
@@ -4244,8 +4401,13 @@ ${lockError}
         <div className="hdr">
           <h1><span className=${"dot " + (health === "live" ? "" : health)}></span>
             <${TrainIcon} size=${20} /> VRE Live</h1>
-          <div className="sub">
-            ${servicePaused ? "Live refresh paused" : fetchedAt ? html`<span>updated ${fmtAge(age)} ago<br/>next in ${Math.ceil(nextIn / 1000 / 60)}m</span>` : "connecting…"}
+          <div className="sub feed-controls">
+            <span>${!serviceToday ? new Intl.DateTimeFormat("en-US",{ timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric" }).format(now) : servicePaused ? "Paused" :
+              fetchedAt ? "Updated " + fmtClock(fetchedAt) : "Connecting…"}</span>
+            ${serviceToday && html`<button className="glyph" aria-label=${refreshLabel} title=${refreshLabel}
+              onClick=${() => refresh()} disabled=${cooldown > 0}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1.6 6" /></svg>
+            </button>`}
           </div>
         </div>
 
@@ -4281,7 +4443,7 @@ ${lockError}
 
         ${waitingFor && !myTrip && html`
           <${WaitingCard} waiting=${waitingFor} train=${liveByTrip[waitingFor.trip] || null} now=${now}
-            onBoard=${() => { setSelected(waitingFor.trip); setPicking(true); }}
+            onBoard=${boardWaiting}
             onStop=${() => setWaitingFor(null)}
             lockButton=${lockControl(false)} lockError=${lockError} />`}
         ${summary && html`<${SummaryCard} rec=${summary} onDismiss=${() => setSummary(null)} />`}
@@ -4297,19 +4459,18 @@ ${lockError}
               lockActive=${lockState === "on"} lockError=${lockError} />
           </div>`}
 
-        ${planProfile !== null && todayCard}
+        ${!waitingFor && planProfile !== null && todayCard}
 
-        ${!myTrip && tab !== "preferences" && planProfile === null && html`
+        ${!waitingFor && !myTrip && tab !== "preferences" && planProfile === null && html`
           <div style=${{ marginBottom: 12 }}>
             ${homeLeg
               ? html`<${CommuteCard}
                   from=${homeLeg.from} to=${homeLeg.to}
-                  returning=${!primaryPlan && homeLeg.returning}
                   now=${now} liveByTrip=${liveByTrip}
                   planned=${primaryPlan} nextAdvanced=${featuredAdvanced} replacement=${replacement}
-                  travelOverride=${planOverride}
+                  routine=${activeProfile} travelOverride=${planOverride}
                   onFlip=${() => setFlipDir(!homeLeg.returning)}
-                  onPlanTrain=${confirmInlinePlan} />`
+                  onTrack=${trackDeparture} onPlanTrain=${confirmInlinePlan} />`
               : html`<div className="card">
                   <div className="card-h">Set up your commute</div>
                   <p className="pref-description">Save your usual stations to show your next departures here.</p>
@@ -4324,54 +4485,43 @@ ${lockError}
 
         ${tab === "preferences" ? html`
           <${PreferencesPanel} section=${preferencesSection} onSection=${setPreferencesSection}
-            route=${route} commutes=${commutes} onSaveCommutes=${saveCommutes}
+            list=${list} commutes=${commutes} onSaveCommutes=${saveCommutes}
             alertPrefs=${alertPrefs} onSaveAlerts=${saveAlertPrefs}
             osAllowed=${commuteDay?.notificationsAllowed}
             theme=${theme} onThemeChange=${setTheme}
-            onSaveRoute=${r => {
-              lsSet(ROUTE_KEY, r); setRoute(r); setFlipDir(null);
-            }} />`
+            />`
         : tab === "map" ? html`
           <div className="card system-map-card">
-            <div className="card-h">System map · ${trains.length} train${trains.length === 1 ? "" : "s"} reporting</div>
+            <div className="card-h">System map${trains.length ? " · " + trains.length + " live" : ""}</div>
             <div className="map-wrap">
               <${Map} trains=${trains} ghosts=${ghostTrains} selected=${selected}
                 myTripId=${myTrain && myTrain.tripId} myTrain=${myTrain} ride=${ride} now=${now} onPick=${pick}
                 onViewStation=${station => { setBoardSta(station); setBoardFromMap(true); setTab("board"); }} />
-              ${!data && html`<div className="meta">${servicePaused ? "Live refresh is paused." : error || "Loading live data…"}</div>`}
+
             </div>
-            <div className="map-legend" aria-label="Map marker legend">
-              <span><i className="map-key solid" aria-hidden="true"></i>Live feed</span>
-              <span><i className="map-key scheduled" aria-hidden="true"></i>Timetable estimate</span>
-              <span className="map-position-note">Dashed markers show unconfirmed positions.</span>
-            </div>
+            ${!myTrip && (trains.length > 0 || ghostTrains.length > 0) && html`
+              <div className="map-legend" aria-label="Map marker legend">
+                ${trains.length > 0 && html`<span><i className="map-key solid" aria-hidden="true"></i>Live</span>`}
+                ${ghostTrains.length > 0 && html`<span><i className="map-key scheduled" aria-hidden="true"></i>Scheduled</span>`}
+              </div>`}
           </div>`
         : tab === "sched" ? html`
           <div className="card">
-            <div className="card-h">Today's schedule</div>
+            <div className="card-h">${serviceToday ? "Today’s schedule" : "Weekday reference"}</div>
             <${ScheduleCard} rows=${schedRows} now=${now} onPickLive=${id => { pick(id); }} />
           </div>`
         : html`
           <div className="card">
-            <div className="card-h">Departure board</div>
-            ${boardFromMap && html`<button type="button" className="btn ghost"
-              onClick=${() => { setBoardFromMap(false); setTab("map"); }}>Back to map</button>`}
+            <div className="card-h row">Departure board
+            ${boardFromMap && html`<button type="button" className="glyph" aria-label="Back to map" title="Back to map"
+              onClick=${() => { setBoardFromMap(false); setTab("map"); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>`}</div>
             <${BoardCard} station=${boardSta} rows=${boardRows} now=${now}
               onStation=${setBoardSta} onPickLive=${id => { pick(id); }} />
           </div>`}
 
         ${error && html`<div className="err">${error}</div>`}
 
-        <div className="foot">
-          <span>Feed ${data && data.feedTs ? "stamped " + fmtClock(data.feedTs) : ""}</span>
-          <button className="btn ghost" onClick=${() => refresh()}
-            disabled=${now - lastFetch.current < MIN_FETCH_GAP}>
-            ${now - lastFetch.current < MIN_FETCH_GAP
-              ? `refresh in ${Math.ceil((MIN_FETCH_GAP - (now - lastFetch.current)) / 1000)}s`
-              : "refresh now"}</button>
-        </div>
-
-${switchTrainOpen && myTrip && html`
+        ${switchTrainOpen && myTrip && html`
           <${SwitchTrainSheet} rows=${schedRows} currentTrain=${myTrain} now=${now}
             onPick=${tripId => {
               setSwitchTrainOpen(false); setSelected(tripId); setPicking(false);
